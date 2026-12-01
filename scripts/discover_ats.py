@@ -2,9 +2,9 @@
 """ATS board discovery for Midwest seed list.
 
 Probes Greenhouse / Lever / Ashby / BreezyHR / SmartRecruiters / Workable /
-Recruitee / Rippling public endpoints with slug candidates. Prefers longer/specific
-tokens; short first-word guesses are only used when listed in ALIASES
-(avoids capital/village/echo false positives).
+Recruitee / Rippling / JazzHR / Jobvite public endpoints with slug candidates.
+Prefers longer/specific tokens; short first-word guesses are only used when
+listed in ALIASES (avoids capital/village/echo false positives).
 
 Not part of the scheduled pipeline — manual discovery helper.
 """
@@ -17,6 +17,7 @@ import re
 import time
 import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, Callable
@@ -180,6 +181,37 @@ def http_get(url: str, timeout: float = 12.0) -> tuple[int, Any | None]:
         return status, None
 
 
+def http_get_text(url: str, timeout: float = 12.0) -> tuple[int, str]:
+    """GET a raw body. JazzHR is XML and Jobvite is HTML, so JSON parsing would drop both."""
+    req = urllib.request.Request(
+        url,
+        headers={
+            "Accept": "application/xml,text/html,*/*",
+            "User-Agent": "Mozilla/5.0 (compatible; jobFinderAgent-discover/0.2)",
+        },
+        method="GET",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            body = resp.read().decode("utf-8", errors="replace")
+            status = getattr(resp, "status", None) or resp.getcode()
+            return int(status), body
+    except urllib.error.HTTPError as exc:
+        return exc.code, ""
+    except Exception:
+        return -1, ""
+
+
+def _retry_text(url: str) -> tuple[int, str]:
+    status, body = http_get_text(url)
+    for delay in (1, 2, 4):
+        if status not in (429, -1):
+            break
+        time.sleep(delay)
+        status, body = http_get_text(url)
+    return status, body
+
+
 def try_greenhouse(token: str) -> tuple[bool, int, str | None]:
     status, data = http_get(f"https://boards-api.greenhouse.io/v1/boards/{token}/jobs")
     if status == 200 and isinstance(data, dict) and isinstance(data.get("jobs"), list):
@@ -295,6 +327,45 @@ def try_rippling(token: str) -> tuple[bool, int, str | None]:
     return True, count, sample or None
 
 
+def try_jazzhr(token: str) -> tuple[bool, int, str | None]:
+    # Unknown slugs return HTTP 404. An empty 200 feed is a miss.
+    status, body = _retry_text(f"https://app.jazz.co/feeds/export/jobs/{token}")
+    if status != 200 or "<job>" not in body.casefold():
+        return False, 0, None
+    try:
+        root = ET.fromstring(body)
+    except ET.ParseError:
+        return False, 0, None
+    jobs = [node for node in root.findall("job") if (node.findtext("title") or "").strip()]
+    if not jobs:
+        return False, 0, None
+    sample = (jobs[0].findtext("title") or "").strip()[:80]
+    return True, len(jobs), sample or None
+
+
+def try_jobvite(token: str) -> tuple[bool, int, str | None]:
+    # Unknown slugs return HTTP 200 and the Jobvite help page. A hit needs a job link.
+    status, body = _retry_text(f"https://jobs.jobvite.com/{token}/jobs")
+    if status != 200 or not body:
+        return False, 0, None
+    pattern = re.compile(
+        rf'href="/{re.escape(token)}/job/([A-Za-z0-9]+)"[^>]*>([^<]*)',
+        re.I,
+    )
+    seen: list[str] = []
+    sample: str | None = None
+    for job_id, title in pattern.findall(body):
+        if job_id in seen:
+            continue
+        seen.append(job_id)
+        if sample is None:
+            text = re.sub(r"\s+", " ", title).strip()
+            sample = (text or job_id)[:80]
+    if not seen:
+        return False, 0, None
+    return True, len(seen), sample
+
+
 PROBES: tuple[tuple[str, Callable[[str], tuple[bool, int, str | None]]], ...] = (
     ("greenhouse", try_greenhouse),
     ("lever", try_lever),
@@ -304,6 +375,8 @@ PROBES: tuple[tuple[str, Callable[[str], tuple[bool, int, str | None]]], ...] = 
     ("workable", try_workable),
     ("recruitee", try_recruitee),
     ("rippling", try_rippling),
+    ("jazzhr", try_jazzhr),
+    ("jobvite", try_jobvite),
 )
 
 # Display names for the unresolved notes line. Order follows PROBES.
@@ -316,6 +389,8 @@ _ATS_NOTE_NAMES = {
     "workable": "Workable",
     "recruitee": "Recruitee",
     "rippling": "Rippling",
+    "jazzhr": "JazzHR",
+    "jobvite": "Jobvite",
 }
 
 
