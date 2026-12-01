@@ -1031,3 +1031,18 @@ Added root `README.md` so a GitHub visitor gets the product in plain language (w
 **Decisions made:**
 - A manual run follows this change so today's matches can still be emailed and marked seen.
 - Parallel fetching stays a later change, after this run finishes.
+
+## [2026-12-01] — JazzHR and Jobvite boards added
+
+**Changed:**
+- JazzHR client reads the public XML feed. A software-looking title gets one extra page fetch for `datePosted`.
+- Jobvite client reads the public HTML list. Date, city, and description come from the job page, including boards whose link text is "View Job".
+- Unresolved US name probe: 1,056 JazzHR hits and 55 Jobvite hits. Merge added 1,042 JazzHR boards and 53 Jobvite boards. Sample or test titles, a second name for the same board, and one JazzHR board with 1,000 or more jobs were left out.
+- `config/companies.json` is now 9,487 rows.
+
+**Why:**
+- The morning search did not read JazzHR or Jobvite. The location rule is unchanged.
+
+**Decisions made:**
+- iCIMS stays out. Workable, SmartRecruiters, and Recruitee were not probed again.
+- Pushed only after the Monday night run had finished and Tuesday's run had not started.
