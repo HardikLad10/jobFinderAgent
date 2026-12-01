@@ -16,6 +16,8 @@ from .breezy import fetch_breezy_jobs
 from .errors import IngestionError
 from .greenhouse import fetch_greenhouse_jobs
 from .lever import fetch_lever_jobs
+from .jazzhr import fetch_jazzhr_jobs
+from .jobvite import fetch_jobvite_jobs
 from .recruitee import fetch_recruitee_jobs
 from .rippling import fetch_rippling_jobs
 from .schema import JobPosting
@@ -37,6 +39,8 @@ FETCHERS: dict[str, FetchFn] = {
     "workable": fetch_workable_jobs,
     "recruitee": fetch_recruitee_jobs,
     "rippling": fetch_rippling_jobs,
+    "jazzhr": fetch_jazzhr_jobs,
+    "jobvite": fetch_jobvite_jobs,
 }
 
 
