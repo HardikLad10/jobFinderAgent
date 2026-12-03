@@ -1,6 +1,6 @@
 # Job Search Agent — Project Brief
 
-**Status:** Core pipeline + daily Actions live. V2 coverage expansion shipped (LCA + Built In Chicago all-types + extra public ATS; Breezy ingest live). Day-to-day progress in `SESSION_LOG.md`.
+**Status:** Core pipeline + daily Actions live. Coverage is US-wide: about 8,600 resolved boards on ten public ATS systems (as of 2026-12-03). Runhooks starts the daily run at 5:00 AM Chicago. Day-to-day progress in `SESSION_LOG.md`.
 **Type:** Warm-up build. Smaller and faster than the main portfolio project (OTC/FMCG agentic project, scoped separately). Purpose here is reps with the stack and real engineering judgment, not scale.
 
 This file is the stable reference. It should rarely change. Day-to-day progress, decisions made while building, and things that changed from this plan belong in `SESSION_LOG.md`, not here. Visitors landing on the GitHub repo should start at `README.md` (plain-language overview); this brief is the design spec.
@@ -58,7 +58,7 @@ An agent means the fetching, filtering, and deduping are automated and unattende
 
 | Tier | ATS | Notes |
 |---|---|---|
-| **Ingest live** | Greenhouse, Lever, Ashby, BreezyHR, SmartRecruiters, Workable, Recruitee | Public JSON (Breezy/SmartRecruiters need a per-job detail fetch for descriptions). Discovery probes all seven. |
+| **Ingest live** | Greenhouse, Lever, Ashby, BreezyHR, SmartRecruiters, Workable, Recruitee, Rippling, JazzHR, Jobvite | Public JSON, except JazzHR (public XML feed) and Jobvite (public HTML list plus the job page). Breezy and SmartRecruiters need a per-job detail fetch for descriptions, and JazzHR needs one for `datePosted`. A board that returns HTTP 404 on every run is marked `unresolved` and keeps its `ats`/`board_token` (`scripts/mark_dead_boards.py`). |
 | **Out of v1/v2** | Workday | Canned — tenant-specific POST boards, not a clean public GET feed. Do not build the client now. |
 | **Defer** | Comeet, Paylocity, Oracle Cloud | No clean no-auth board feed for this agent |
 | **Separate product** | Illinois CSOD (`illinois.csod.com`) | Reminder-only workflow; not part of fit-matching |
@@ -73,14 +73,14 @@ Deterministic pipeline with exactly one agentic step.
 
 1. **Company list (manual, deterministic).** Curated list of Midwest-relevant employers (see geography below). Lives in `config/companies.json`, grows via discovery. Target 100–150+ resolved boards; seed lists may exceed **250** names during discovery — triage afterward. Prefer ~10–999 employees. **Unresolved** rows mean "no public Greenhouse/Lever/Ashby/Breezy/SmartRecruiters/Workable/Recruitee board found" (Workday, custom careers page, or unguessable slug) — not "company has no jobs." They are a discovery backlog for later scoping, not an employment-empty signal.
 2. **Ingestion (deterministic).** Poll each company's public ATS API on a schedule. Normalize into one schema: title, company, location, posted date, URL, description (full body text required by the sponsorship filter below).
-3. **Filtering (deterministic, no LLM).** Title keywords → location → sponsorship exclusion → **freshness (posted within last N days)** → dedupe against a "seen jobs" store (URL identity). Robust filters are the cost and quality control plane; Claude never sees the raw firehose.
+3. **Filtering (deterministic, no LLM).** Title keywords → location → sponsorship exclusion → **freshness (posted within last N days)** → dedupe against a "seen jobs" store. A post is dropped if its URL was already judged, or if the same seat (company + title + location, normalized) was judged in the last **30 days** (`seen_identity_max_age_days`). When an ATS posts one seat under several URLs in the same run, the seat is scored once and all of its URLs are marked seen together. Robust filters are the cost and quality control plane; Claude never sees the raw firehose.
 
-   **Title filter intent:** Keep software-engineering titles (`software engineer`, `software developer`, `swe`, fullstack / backend / frontend, and similar). Also keep Forward Deployed Engineer (FDE), AI Engineer, and AI/ML Engineer — including intern versions of those. **Do not** keep Solutions Engineer (sales / pre-sales). Words like `intern`, `new grad`, or `entry level` alone are not enough (that used to let through lot-attendant jobs). “FDE Intern” and “New Grad Software Engineer” still pass because they include a real role name. Drop recruiters, sales SDRs, senior/staff/lead/architect titles, and the auto/warehouse junk titles.
+   **Title filter intent:** Keep software-engineering titles (`software engineer`, `software developer`, `swe`, fullstack / backend / frontend, and similar). Also keep Forward Deployed Engineer (FDE), AI Engineer, and AI/ML Engineer — including intern versions of those. **Do not** keep Solutions Engineer (sales / pre-sales). Words like `intern`, `new grad`, or `entry level` alone are not enough (that used to let through lot-attendant jobs). “FDE Intern” and “New Grad Software Engineer” still pass because they include a real role name. Drop recruiters, sales SDRs, senior/staff/lead/architect titles, and the auto/warehouse junk titles. Short alphanumeric tokens (4 characters or fewer, such as `swe`, `fde`, `sdr`) match whole words only. Longer tokens match as substrings. A plain substring match let `swe` match “Roswell” (2026-12-03).
 
-   **Location filter intent:** Illinois (Chicago metro + suburbs such as Naperville/Schaumburg/Bolingbrook + Champaign/Urbana and other IL tech locales) **and** neighboring Midwest signals (WI/IN/MI/MO/IA/MN) **and** **US-remote**.
+   **Location filter intent:** Any US location **and** **US-remote** (since 2026-10-06). Illinois and the Midwest are still where callbacks are most likely, but on-site roles in any US state pass the deterministic filter. Fit and location preference are left to the reader of the email.
 
    **Location rules (deterministic, before Claude):**
-   1. Pass if location matches a Midwest/geo include token (`location_include_any` in `config/filters.json`). Bare `remote` is **not** a geo token.
+   1. Pass if the location names a US state (full name, or a postal abbreviation after a comma or space) or matches a geo include token (`location_include_any` in `config/filters.json`). Bare `remote` is **not** a geo token.
    2. Else if location contains `remote`: **drop** when a non-US country/region token appears (`remote_non_us_exclude_any`); **keep** when a US signal appears (`remote_us_include_any`); ambiguous remote-only strings are **kept** (residual noise accepted).
    3. Else drop.
 
@@ -111,17 +111,17 @@ Deterministic pipeline with exactly one agentic step.
 
 4. **Matching (the one agentic step).** For each new, filtered posting, one Claude Opus 5.5 call compares `config/resume_profile.md` to that posting’s **full normalized record**: title, company, location, posted date, URL, and **complete job description**. The model separates required skills from preferred skills. An or-list is one requirement. A missing required skill or a wrong level is `no`. A missing preferred skill can be `maybe` and cannot be `no`. The result names which resume to send: New Grad, Full Stack, or AI/FDE. **Do not truncate the description.**
 5. **Delivery (deterministic).** Strong/maybe matches emailed at end of run. Each job is a short block: title, company, location, which resume to send, the reasoning that cites the profile, and the link. Reasoning is not trimmed to 120 characters. No email when both counts are zero.
-6. **Scheduling (deterministic, infrastructure).** GitHub Actions cron triggers the pipeline for an early-morning America/Chicago delivery window (cron at 6:00 AM Central; see Tech Stack). Separate workflow for Illinois CSOD reminder (same window).
+6. **Scheduling (deterministic, infrastructure).** Runhooks calls each workflow's `workflow_dispatch` at **5:00 AM America/Chicago**. No workflow has a GitHub `schedule` trigger, because GitHub's cron fired 7–13 hours late or not at all (Nov–Dec 2026). Each workflow has its own concurrency group with `cancel-in-progress: false`, so a second start waits and never runs alongside the first. The Illinois CSOD and Research Park reminders are separate workflows with the same start time.
 
 ### Daily workflow artifacts (locked)
 
 The **email is the product artifact** for a given day. There is no dashboard and **no in-repo daily digest** (titles, reasoning, email body are not committed). Frontend and a match archive are out of scope.
 
-**What a daily Actions run does** (`.github/workflows/daily_job_search.yml`): checkout `main` → `python run_pipeline.py --send-email --mark-seen` → if `data/seen_jobs.json` or `data/quarantine.json` changed, commit them back (`chore: update seen jobs and quarantine after daily run`). Ingest of tens of thousands of postings is **stateless**: fetch, filter in memory, discard. Noise never enters git.
+**What a daily Actions run does** (`.github/workflows/daily_job_search.yml`): checkout `main` → `python run_pipeline.py --send-email --mark-seen` → `scripts/push_run_state.py`: if `data/seen_jobs.json` or `data/quarantine.json` changed, fetch `main`, union this run's stores with main's (URLs never removed; a quarantined URL stays quarantined; the later `seen_at` wins), commit (`chore: update seen jobs and quarantine after daily run`), and push. A rejected push is merged and retried, up to 3 attempts. Ingest of tens of thousands of postings is **stateless**: fetch, filter in memory, discard. Noise never enters git.
 
 **What git keeps (durable state only):**
 
-- `data/seen_jobs.json` — URL list for jobs that already received a real score (`no` after score; `strong`/`maybe` only after a successful email send). Not titles, not reasoning, not the email. Freshness runs *before* this check so stale posts never occupy a seen slot.
+- `data/seen_jobs.json` — `urls`: jobs that already received a real score (`no` after score; `strong`/`maybe` only after a successful email send). `identities`: `company|title|location` seat keys with `seen_at` dates, pruned after 30 days. No reasoning and no email body. Freshness runs *before* this check so stale posts never occupy a seen slot.
 - `data/quarantine.json` — URLs that failed Opus repeatedly (stop retrying poison posts).
 - `config/companies.json` — boards to poll.
 - This brief + `SESSION_LOG.md` — design and build history, not a daily job board.
@@ -158,7 +158,7 @@ Why: for a UIUC user, callback odds rise with local/regional roles and Midwest e
   **Haiku → Opus tradeoff (measured 2026-08-06, same 16 URLs):** Opus agreed with Haiku on 12/16 fits and flipped 4 toward more conservative labels (several `strong` → `maybe`, one `maybe` → `no`). Clear mismatches (recruiter, non-SWE auto roles, senior-specialist L4) stayed `no` on both. Product effect: fewer `strong` rows in email, more `maybe`. Cost for that 16-job pass was ~**$0.40** (~**$0.025/job** wall ~76s). Acceptable at tens of survivors per day; title filters should keep non-SWE junk from reaching Opus.
 - **Fireworks AI ($500 credit):** not used in v1. Reserved for later, specifically as a cheap pre-filter layer if posting volume grows large enough that filtering everything through Claude becomes wasteful. Documented reasoning, not dead credits.
 - **Email delivery:** Resend API. To: `hardik.lad773@gmail.com`. From: Resend onboarding sender until a custom domain is verified.
-- **Scheduling:** GitHub Actions — `Daily job search` + `Illinois CSOD reminder`. Single cron **`0 11 * * *` UTC** (= **6:00 AM CDT** / **5:00 AM CST**). Early morning delivery is acceptable; late morning is worse. GitHub schedule lag can still delay starts. Do **not** use dual CDT/CST crons with a season allowlist — after a cron string changes, GitHub may keep firing the old expression for a while, and an allowlist will skip the only run that fires. `workflow_dispatch` remains for manual runs.
+- **Scheduling:** Runhooks (`0 5 * * *`, timezone `America/Chicago`, at least 3 retries) POSTs to the GitHub `workflow_dispatch` API for `Daily job search`, `Illinois CSOD reminder`, and `Research Park reminder`. The token is a fine-grained PAT for this repo only (Actions read/write) and lives in Runhooks, not in git. Do **not** add a `schedule:` trigger back. With Runhooks live, it started a second run every day (Dec 2–3, 2026: two emails, and a rejected seen-jobs push). The daily run takes about 3 hours 10 minutes against a 6-hour job limit.
 - **Language/runtime:** Python 3. Chosen during v0 scaffolding; keep it simple, no heavy framework.
 - **Resume input:** `config/resume_profile.md`, stripped version, not the original PDF.
 
@@ -177,10 +177,10 @@ Roughly 1,500 input tokens plus thinking/output tokens per job. The 2026-08-06 O
 
 - Company config list (Midwest geography above; Greenhouse/Lever/Ashby/Breezy only; prefer ~10–999 emp)
 - Ingestion from each resolved company's ATS API
-- Deterministic filtering (title, location, sponsorship, freshness N=3) + URL-based seen dedupe
+- Deterministic filtering (title, location, sponsorship, freshness N=3) + seen dedupe by URL and by 30-day seat identity
 - One Claude Opus 5.5 call per new filtered posting for fit, resume choice, and reasoning (**full description**, no prompt truncation)
 - Email of strong/maybe results that names the resume to send and cites the profile (the day’s product artifact; not stored in git)
-- GitHub Actions cron aimed at early-morning Central delivery (`0 11 * * *` UTC), fully unattended; commit-back of `seen_jobs.json` / `quarantine.json` only
+- Runhooks → `workflow_dispatch` at 5:00 AM Chicago, fully unattended; merge-and-retry commit-back of `seen_jobs.json` / `quarantine.json` only
 - Separate Illinois CSOD within-1-day reminder workflow
 - Backend only, no UI
 - **Guardrails + evals** per §7a (P0 then P1; locked 2026-08-10)

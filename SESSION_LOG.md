@@ -1046,3 +1046,29 @@ Added root `README.md` so a GitHub visitor gets the product in plain language (w
 **Decisions made:**
 - iCIMS stays out. Workable, SmartRecruiters, and Recruitee were not probed again.
 - Pushed only after the Monday night run had finished and Tuesday's run had not started.
+
+## [2026-12-03] — One run a day
+
+**Changed:**
+- All three workflows now start only from Runhooks (`workflow_dispatch`, 5:00 AM America/Chicago). The `schedule:` cron is removed. Concurrency groups `daily-job-search`, `illinois-csod-reminder`, and `research-park-reminder` have `cancel-in-progress: false`.
+- `scripts/push_run_state.py` replaces the plain `git push` in the daily workflow. It fetches `main`, unions this run's `seen_jobs.json` and `quarantine.json` with main's, commits, and pushes, retrying up to 3 times on rejection. Run as `python3 scripts/push_run_state.py`, it now adds the repo root to `sys.path` (without this it failed to import `filtering`). Tests: `tests/test_push_run_state.py` (4 tests, using a temporary bare repo).
+- Seat dedupe: `job_identity(company, title, location)`. Clones of one seat in the same run are scored once, and all of their URLs are marked seen. `seen_jobs.json` gains `identities: [{identity, seen_at}]`, and a seen seat drops new URLs for **30 days** (`seen_identity_max_age_days` in `config/filters.json`). Expired entries are pruned on save.
+- Title tokens of 4 or fewer letters and digits (`swe`, `fde`, `sdr`) match whole words only.
+- `scripts/mark_dead_boards.py`: 217 boards that returned HTTP 404 on all of the Dec 2 cron, Dec 3 Runhooks, and Dec 3 cron runs are now `status: "unresolved"`, with `ats`/`board_token` kept and noted. Resolved boards: 8,850 → 8,633.
+- `PROJECT_BRIEF.md` and `README.md` updated for scheduling, the seen store, US-wide location, and ten ATS systems.
+
+**Why (GitHub Actions evidence):**
+- Runhooks went live on Dec 2, but the cron was still on `main`. Dec 2: cron 08:25 UTC (7 strong, 2 maybe) and Runhooks 11:00 UTC (15 strong, 6 maybe), both emailed, and the Runhooks run's push was rejected (`fetch first`). Dec 3: Runhooks 11:00 UTC (11 strong, 5 maybe) pushed, then cron 13:03 UTC sent a near-duplicate email (11 strong, 4 maybe) and its push was rejected. The reminders also ran twice on both days. Nov 18 had the same rejected push.
+- 12 Provectus "AI Engineer / AI Forward Deployed Engineer (Claude, AWS)" Lever URLs at "New York" were emailed in the Dec 2 Runhooks email and both Dec 3 emails.
+- `Vireo Health — Budtender Part Time (R. Greenleaf) - Roswell, NM` reached Opus because `swe` matched inside "Roswell".
+- Nov 8–30 cron runs were created 16:49–23:53 UTC (10:49 AM–5:53 PM Chicago), not 5:00 AM.
+
+**Decisions made:**
+- Seat identity lasts 30 days, not forever (Hardik, 2026-12-03). A reopened role with a generic title can be emailed again after that.
+- Dead boards are parked as `unresolved`, not deleted, so they can be probed again (some, such as Plaid, have probably moved to another ATS).
+- No recovery commit for Dec 2. All 97 URLs scored in the rejected run were already on `main` after the Dec 3 runs. The one URL missing from the Dec 3 cron run is the budtender, which the title fix now drops.
+
+**Open questions carried forward:**
+- Probing the 217 parked names again for an ATS they may have moved to.
+- Parallel fetching: a run is about 3 h 10 m against the 6 h job limit.
+- The Rippling probe review note (12 vs 24 workers) in `.superpowers/sdd/progress.md` is still open.
