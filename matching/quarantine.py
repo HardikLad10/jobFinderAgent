@@ -126,6 +126,35 @@ def clear_failure(store: dict[str, QuarantineEntry], url: str) -> None:
         store[url] = entry
 
 
+def merge_quarantine_payload(
+    current: dict[str, Any],
+    incoming: dict[str, Any],
+) -> dict[str, Any]:
+    """Keep the higher attempt count for each URL. Quarantine sticks if either side set it."""
+    by_url: dict[str, dict[str, Any]] = {}
+    rows = list(current.get("entries") or []) + list(incoming.get("entries") or [])
+    for row in rows:
+        if not isinstance(row, dict) or not row.get("url"):
+            continue
+        url = str(row["url"])
+        previous = by_url.get(url)
+        if previous is None:
+            by_url[url] = dict(row)
+            continue
+        if int(row.get("attempts", 0)) >= int(previous.get("attempts", 0)):
+            chosen = dict(row)
+            other = previous
+        else:
+            chosen = dict(previous)
+            other = row
+        if previous.get("quarantined") or row.get("quarantined"):
+            chosen["quarantined"] = True
+        if not chosen.get("note") and other.get("note"):
+            chosen["note"] = other.get("note")
+        by_url[url] = chosen
+    return {"entries": [by_url[url] for url in sorted(by_url)]}
+
+
 def to_public_dict(store: dict[str, QuarantineEntry]) -> dict[str, Any]:
     return {
         "entries": [

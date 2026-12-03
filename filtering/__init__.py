@@ -29,6 +29,17 @@ SponsorshipFlag = str  # "exclusion_found" | "none_found"
 class FilteredJob:
     posting: JobPosting
     sponsorship_flag: SponsorshipFlag
+    alias_urls: tuple[str, ...] = ()
+
+
+def job_identity(company: str, title: str, location: str) -> str:
+    """One seat, even when an ATS publishes it under several URLs."""
+    return "|".join(_norm_identity_part(part) for part in (company, title, location))
+
+
+def _norm_identity_part(value: str) -> str:
+    text = re.sub(r"\s+", " ", value.casefold()).strip()
+    return text.strip(" .,;:")
 
 
 def load_filter_config(path: Path | None = None) -> dict[str, Any]:
@@ -53,11 +64,61 @@ def load_seen_urls(path: Path | None = None) -> set[str]:
     raise ValueError(f"unrecognized seen-jobs format in {seen_path}")
 
 
-def save_seen_urls(urls: set[str], path: Path | None = None) -> None:
+def load_seen_identities(path: Path | None = None) -> set[str]:
+    seen_path = path or DEFAULT_SEEN_PATH
+    if not seen_path.exists():
+        return set()
+    with seen_path.open(encoding="utf-8") as f:
+        data = json.load(f)
+    if isinstance(data, dict) and isinstance(data.get("identities"), list):
+        return {str(item) for item in data["identities"]}
+    return set()
+
+
+def save_seen_urls(
+    urls: set[str],
+    path: Path | None = None,
+    identities: set[str] | None = None,
+) -> None:
     seen_path = path or DEFAULT_SEEN_PATH
     seen_path.parent.mkdir(parents=True, exist_ok=True)
-    payload = {"urls": sorted(urls)}
+    kept_identities = (
+        load_seen_identities(seen_path) if identities is None else identities
+    )
+    payload: dict[str, Any] = {"urls": sorted(urls)}
+    if kept_identities:
+        payload["identities"] = sorted(kept_identities)
     seen_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
+def merge_seen_payload(current: dict[str, Any], incoming: dict[str, Any]) -> dict[str, Any]:
+    """Union two seen stores so an overlapping run does not drop the other's URLs."""
+    urls = {str(url) for url in current.get("urls") or []}
+    urls.update(str(url) for url in incoming.get("urls") or [])
+    identities = {str(item) for item in current.get("identities") or []}
+    identities.update(str(item) for item in incoming.get("identities") or [])
+    payload: dict[str, Any] = {"urls": sorted(urls)}
+    if identities:
+        payload["identities"] = sorted(identities)
+    return payload
+
+
+def mark_results_seen(
+    results: list[Any],
+    *,
+    email_sent: bool,
+    urls: set[str],
+    identities: set[str],
+) -> None:
+    """Mark no after score. Mark strong/maybe, and their clone URLs, after email."""
+    for result in results:
+        fit = result.fit.lower()
+        take = fit == "no" or (fit in {"strong", "maybe"} and email_sent)
+        if not take:
+            continue
+        urls.add(result.url)
+        urls.update(getattr(result, "alias_urls", ()))
+        identities.add(job_identity(result.company, result.title, result.location))
 
 
 def apply_survivor_ceiling(
@@ -99,6 +160,7 @@ def filter_postings(
     *,
     filter_config: dict[str, Any] | None = None,
     seen_urls: set[str] | None = None,
+    seen_identities: set[str] | None = None,
     extra_skip_urls: set[str] | None = None,
     now: datetime | None = None,
 ) -> list[FilteredJob]:
@@ -109,7 +171,14 @@ def filter_postings(
     `extra_skip_urls` is for quarantine (and similar) without mixing stores.
     """
     cfg = filter_config if filter_config is not None else load_filter_config()
-    seen = seen_urls if seen_urls is not None else load_seen_urls()
+    if seen_urls is None:
+        seen = load_seen_urls()
+        identities = (
+            load_seen_identities() if seen_identities is None else set(seen_identities)
+        )
+    else:
+        seen = set(seen_urls)
+        identities = set(seen_identities or ())
     clock = now if now is not None else datetime.now(timezone.utc)
 
     title_include = _lower_list(cfg.get("title_include_any", []))
@@ -123,7 +192,8 @@ def filter_postings(
     if extra_skip_urls:
         skip_urls |= set(extra_skip_urls)
 
-    kept: list[FilteredJob] = []
+    kept_rows: list[tuple[JobPosting, SponsorshipFlag, str]] = []
+    alias_by_identity: dict[str, list[str]] = {}
     stats = {
         "input": len(postings),
         "title_drop": 0,
@@ -168,12 +238,28 @@ def filter_postings(
             stats["freshness_drop"] += 1
             continue
 
-        if posting.url in skip_urls:
+        identity = job_identity(posting.company, posting.title, posting.location)
+        if (
+            posting.url in skip_urls
+            or identity in identities
+            or identity in alias_by_identity
+        ):
             stats["dedupe_drop"] += 1
+            if identity in alias_by_identity and posting.url not in skip_urls:
+                alias_by_identity[identity].append(posting.url)
             continue
 
-        kept.append(FilteredJob(posting=posting, sponsorship_flag=flag))
+        alias_by_identity[identity] = []
+        kept_rows.append((posting, flag, identity))
 
+    kept = [
+        FilteredJob(
+            posting=posting,
+            sponsorship_flag=flag,
+            alias_urls=tuple(alias_by_identity[identity]),
+        )
+        for posting, flag, identity in kept_rows
+    ]
     stats["kept"] = len(kept)
     logger.info(
         "filter stats: input=%d title_drop=%d location_drop=%d "
