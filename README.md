@@ -1,58 +1,76 @@
 # Job Finder Agent
 
-A **daily, unattended job search agent** for a UIUC new-grad software engineer (also FDE / AI Engineer intern and new-grad titles).
+A daily, unattended job search for new-grad and intern software roles (SWE, Forward Deployed Engineer, AI Engineer) in the US.
 
-It polls public company job boards, throws away everything that is not a fresh US (on-site in any state, or US-remote) SWE / FDE / AI Engineer role, asks Claude whether the leftover jobs fit the resume, and **emails the strong/maybe matches**. There is no website and no “apply for me” button. Solutions Engineer is out of scope.
+Every morning it reads thousands of public company job boards. It filters the postings with plain rules, asks Claude whether each remaining job fits the resume, and emails the good matches.
 
-## Why it exists
+## How it works
 
-Job aggregators are often a day late and full of noise. Checking dozens of career pages by hand is the real work. This agent does the checking; Claude only judges **fit** on the few postings that already passed hard filters.
-
-## What it does each morning
-
-Runhooks starts the `Daily job search` GitHub Actions workflow at **5:00 AM Central**. There is no GitHub cron, because it ran hours late. One run at a time; a run takes about 3 hours.
-
-1. **Fetch** jobs from public ATS JSON feeds (Greenhouse, Lever, Ashby, Breezy, SmartRecruiters, Workable, Recruitee, Rippling, JazzHR, Jobvite) — about 8,600 US boards, well over 100,000 postings. Boards that 404 every run are parked as `unresolved`.
-2. **Filter** (no AI): SWE / FDE / AI Engineer titles (interns included) → any US state or US-remote → drop “we don’t sponsor” language → posted in the last **3 days** → skip URLs (and the same seat within 30 days) already judged.
-3. **Match** (the only LLM step): Claude Opus 5.5 at extra-high effort scores each survivor `strong` / `maybe` / `no` against `config/resume_profile.md`.
-4. **Email** strong and maybe matches via Resend. Quiet days send **nothing** — that is normal.
-
-It does **not** scrape LinkedIn, Handshake, or Wellfound. It does **not** talk to Workday (those boards are not a simple public JSON feed).
-
-## What you will *not* find in this repo
-
-The **email is the day’s product**. GitHub does not store the digest.
-
-| In git | Not in git |
-|--------|------------|
-| Company list, filters, code, this README | Full job dump (`data/latest_*.json`) |
-| `data/seen_jobs.json` — URLs already scored, plus 30-day seat keys | Email body / Claude reasoning |
-| `data/quarantine.json` — posts that broke matching | A dashboard |
-
-**To see a given day:** the inbox, [Resend’s sent mail](https://resend.com/emails), or the **Actions log** for `Daily job search` (search for `filter stats` and `[STRONG]` / `[MAYBE]`).
-
-## Repo map
-
-| Path | Role |
-|------|------|
-| [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md) | Design spec (how it works, what’s in/out of scope) |
-| [`SESSION_LOG.md`](SESSION_LOG.md) | Build diary (dates, experiments, counts) |
-| [`config/companies.json`](config/companies.json) | Boards to poll (`resolved`) vs names with no public slug yet (`unresolved`) |
-| [`config/filters.json`](config/filters.json) | Title / location / sponsorship / freshness rules |
-| [`run_pipeline.py`](run_pipeline.py) | Ingest → filter → match → email |
-| [`.github/workflows/daily_job_search.yml`](.github/workflows/daily_job_search.yml) | Morning run (started by Runhooks) |
-
-Two other workflows send **reminders** (not fit-matching): Illinois CSOD and Research Park.
-
-## Run locally
-
-```bash
-cp .env.example .env   # add ANTHROPIC_API_KEY and RESEND_API_KEY
-python3 run_pipeline.py --send-email --mark-seen
+```
+job boards ──► ingest ──► filter (rules) ──► match (Claude) ──► email
 ```
 
-`--dry-run-email` prints the digest without sending. `--skip-match` stops after filters (no Claude).
+1. **Ingest.** It fetches postings from the public job-board feeds of about 8,600 companies on Greenhouse, Lever, Ashby, BreezyHR, SmartRecruiters, Workable, Recruitee, Rippling, JazzHR, and Jobvite.
+2. **Filter.** These are plain rules, with no AI:
+   - The title must be a SWE, FDE, or AI Engineer role.
+   - The job must be in a US location or US-remote.
+   - The description must not say the employer won't sponsor a visa.
+   - The posting must be from the last 3 days.
+   - The job must not have been judged on an earlier day.
+3. **Match.** Claude scores each remaining job `strong`, `maybe`, or `no` against [`config/resume_profile.md`](config/resume_profile.md). It also says which version of the resume to send.
+4. **Email.** Strong and maybe matches are sent in one email through [Resend](https://resend.com). If nothing matches, no email is sent.
 
-## Docs
+A GitHub Actions workflow runs this every morning at 5:00 AM Central. After the run, it commits the list of jobs it has already judged back to the repo, so the same job isn't scored twice.
 
-Start with **[PROJECT_BRIEF.md](PROJECT_BRIEF.md)** — especially section 5 (pipeline + how a day’s artifacts work). Use **[SESSION_LOG.md](SESSION_LOG.md)** only if you need the history of a decision.
+## Quick start
+
+You need Python 3.10 or newer (the workflow uses 3.12). The pipeline uses only the standard library, so there is nothing to install.
+
+```bash
+cp .env.example .env        # add ANTHROPIC_API_KEY and RESEND_API_KEY
+python3 run_pipeline.py --skip-match       # fetch and filter only, no Claude, no email
+python3 run_pipeline.py --dry-run-email    # full run, print the email instead of sending it
+python3 run_pipeline.py --send-email --mark-seen   # what the daily workflow runs
+```
+
+| Flag | Effect |
+|------|--------|
+| `--skip-match` | Stop after the filters. Claude is not called. |
+| `--reuse-ingest` | Reuse the last fetch (`data/latest_ingestion.json`) instead of fetching again. |
+| `--companies PATH` | Run against a smaller company list. |
+| `--dry-run-email` | Print the email instead of sending it. |
+| `--send-email` | Send the email through Resend. |
+| `--mark-seen` | Record judged jobs in `data/seen_jobs.json`. |
+
+Run the tests:
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+## Configuration
+
+| File | What it controls |
+|------|------------------|
+| [`config/companies.json`](config/companies.json) | Which boards are fetched (`ats`, `board_token`, `status`) |
+| [`config/filters.json`](config/filters.json) | Title, location, sponsorship, and freshness rules |
+| [`config/resume_profile.md`](config/resume_profile.md) | The profile Claude matches against |
+| `.env` | API keys and email addresses (see [`.env.example`](.env.example)) |
+
+## Project layout
+
+| Path | Contents |
+|------|----------|
+| `ingestion/` | One client per job-board system, normalized to one posting schema |
+| `filtering/` | Rule-based filters and the seen-jobs store |
+| `matching/` | The Claude fit call and the quarantine for posts that keep failing |
+| `delivery/` | Email formatting and sending |
+| `scripts/` | Board discovery, evaluation, and maintenance scripts |
+| `tests/` | Unit tests |
+| `.github/workflows/` | The daily search and two reminder workflows |
+| `data/seen_jobs.json`, `data/quarantine.json` | State saved between runs. Other `data/` files are local only. |
+
+## Documentation
+
+- [`PROJECT_BRIEF.md`](PROJECT_BRIEF.md) is the design spec. It covers the architecture, what is in and out of scope, and why.
+- [`SESSION_LOG.md`](SESSION_LOG.md) is the build log. It records each change with its date, the reason for it, and any measurements.

@@ -1073,3 +1073,13 @@ Added root `README.md` so a GitHub visitor gets the product in plain language (w
 - Probing the 217 parked names again for an ATS they may have moved to.
 - Parallel fetching: a run is about 3 h 10 m against the 6 h job limit.
 - The Rippling probe review note (12 vs 24 workers) in `.superpowers/sdd/progress.md` is still open.
+
+## [2026-12-03] — README rewritten for GitHub readers
+
+**Changed:**
+- `README.md` now covers what the project does, how the pipeline works, quick start (run flags, tests), configuration files, project layout, and links to the docs.
+- Removed from the README: the Solutions Engineer and "no website / no apply button" scope notes, why there is no GitHub cron, the run length, dead-board parking, the not-scraped sources list, the in-git vs not-in-git table, and where to look up a given day's results.
+- `PROJECT_BRIEF.md` section 8 now also lists LinkedIn and Solutions Engineer as out of scope, so nothing taken out of the README is lost.
+
+**Why:**
+- Hardik asked for a README a GitHub visitor can use. Scope, history, and the reasons behind decisions stay in `PROJECT_BRIEF.md` and this log.

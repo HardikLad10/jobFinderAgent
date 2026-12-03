@@ -213,7 +213,8 @@ Plain intent: fail closed on bad model output; never permanently hide jobs the m
 - No in-repo daily match/email archive (`latest_matches.json` is gitignored; inspect via inbox, Resend, or Actions logs)
 - No feedback-based learning loop
 - No Fireworks integration
-- No Handshake or Wellfound as data sources
+- No Handshake, Wellfound, or LinkedIn as data sources
+- No Solutions Engineer (sales / pre-sales) roles
 - No Comeet / Paylocity / Oracle Cloud / **Workday** clients in v1 (Workday explicitly canned)
 - No CSOD full fit-matching (reminder only)
 - No Firecrawl / auto-apply automation
