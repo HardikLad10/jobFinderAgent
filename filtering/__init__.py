@@ -42,6 +42,17 @@ def _norm_identity_part(value: str) -> str:
     return text.strip(" .,;:")
 
 
+def _title_has(title_l: str, token: str) -> bool:
+    """Short alphanumeric tokens (swe, fde, sdr) match whole words only.
+
+    Plain substring matching let 'swe' match 'Roswell'. Longer tokens keep
+    substring matching so 'software engineer' still matches 'software engineering'.
+    """
+    if len(token) <= 4 and token.isalnum():
+        return re.search(rf"\b{re.escape(token)}\b", title_l) is not None
+    return token in title_l
+
+
 def load_filter_config(path: Path | None = None) -> dict[str, Any]:
     config_path = path or DEFAULT_FILTERS_PATH
     with config_path.open(encoding="utf-8") as f:
@@ -206,10 +217,10 @@ def filter_postings(
 
     for posting in postings:
         title_l = posting.title.lower()
-        if title_include and not any(k in title_l for k in title_include):
+        if title_include and not any(_title_has(title_l, k) for k in title_include):
             stats["title_drop"] += 1
             continue
-        if title_exclude and any(k in title_l for k in title_exclude):
+        if title_exclude and any(_title_has(title_l, k) for k in title_exclude):
             stats["title_drop"] += 1
             continue
 

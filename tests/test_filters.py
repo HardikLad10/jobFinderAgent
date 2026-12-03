@@ -5,7 +5,15 @@ from __future__ import annotations
 import unittest
 from datetime import datetime, timezone
 
-from filtering import FilteredJob, apply_survivor_ceiling, filter_postings, load_filter_config
+from filtering import (
+    FilteredJob,
+    apply_survivor_ceiling,
+    filter_postings,
+    job_identity,
+    load_filter_config,
+    mark_results_seen,
+    merge_seen_payload,
+)
 from ingestion.schema import JobPosting
 
 
@@ -172,6 +180,136 @@ class FilterHistoricalBugsTest(unittest.TestCase):
         ]
         kept = self._kept_urls(jobs)
         self.assertEqual(kept, {"u-ii", "u-swe"})
+
+    def test_swe_does_not_match_inside_a_word(self) -> None:
+        """'swe' inside 'Roswell' let a budtender job reach Opus (2026-12-03)."""
+        jobs = [
+            _job(
+                title="Budtender Part Time (R. Greenleaf) - Roswell, NM",
+                url="u-budtender",
+            )
+        ]
+        kept = filter_postings(jobs, filter_config=self.cfg, seen_urls=set(), now=self.now)
+        self.assertEqual(kept, [])
+
+    def test_swe_still_matches_as_a_word(self) -> None:
+        jobs = [
+            _job(title="SWE Intern", url="u-swe-intern"),
+            _job(title="Software Engineer (SWE II)", url="u-swe-ii"),
+        ]
+        self.assertEqual(self._kept_urls(jobs), {"u-swe-intern", "u-swe-ii"})
+
+    def test_same_role_posted_under_several_urls_is_kept_once(self) -> None:
+        """Lever clones of one seat must not each reach Claude or the email."""
+        jobs = [
+            _job(
+                title="AI Engineer",
+                company="Provectus",
+                location="New York",
+                url="https://jobs.lever.co/provectus/a",
+            ),
+            _job(
+                title="AI Engineer",
+                company="Provectus",
+                location="New York",
+                url="https://jobs.lever.co/provectus/b",
+            ),
+            _job(
+                title="AI Engineer.",
+                company="provectus",
+                location="new york",
+                url="https://jobs.lever.co/provectus/c",
+            ),
+            _job(
+                title="AI Engineer",
+                company="Provectus",
+                location="Austin, TX",
+                url="https://jobs.lever.co/provectus/austin",
+            ),
+        ]
+        kept = filter_postings(
+            jobs,
+            filter_config=self.cfg,
+            seen_urls=set(),
+            now=self.now,
+        )
+        self.assertEqual(
+            [item.posting.url for item in kept],
+            [
+                "https://jobs.lever.co/provectus/a",
+                "https://jobs.lever.co/provectus/austin",
+            ],
+        )
+        self.assertEqual(
+            kept[0].alias_urls,
+            (
+                "https://jobs.lever.co/provectus/b",
+                "https://jobs.lever.co/provectus/c",
+            ),
+        )
+
+    def test_a_seen_role_drops_a_brand_new_url(self) -> None:
+        jobs = [
+            _job(
+                title="AI Engineer",
+                company="Provectus",
+                location="New York",
+                url="https://jobs.lever.co/provectus/new",
+            )
+        ]
+        kept = filter_postings(
+            jobs,
+            filter_config=self.cfg,
+            seen_urls=set(),
+            seen_identities={
+                job_identity("Provectus", "AI Engineer", "New York")
+            },
+            now=self.now,
+        )
+        self.assertEqual(kept, [])
+
+
+class SeenRecordTest(unittest.TestCase):
+    def test_email_records_the_role_and_its_clone_urls(self) -> None:
+        urls: set[str] = set()
+        identities: set[str] = set()
+        result = type(
+            "Result",
+            (),
+            {
+                "fit": "strong",
+                "url": "https://jobs.lever.co/provectus/a",
+                "alias_urls": ("https://jobs.lever.co/provectus/b",),
+                "company": "Provectus",
+                "title": "AI Engineer",
+                "location": "New York",
+            },
+        )()
+        mark_results_seen([result], email_sent=False, urls=urls, identities=identities)
+        self.assertEqual(urls, set())
+        mark_results_seen([result], email_sent=True, urls=urls, identities=identities)
+        self.assertEqual(
+            urls,
+            {
+                "https://jobs.lever.co/provectus/a",
+                "https://jobs.lever.co/provectus/b",
+            },
+        )
+        self.assertEqual(
+            identities,
+            {job_identity("Provectus", "AI Engineer", "New York")},
+        )
+
+    def test_merge_unions_urls_from_overlapping_runs(self) -> None:
+        merged = merge_seen_payload(
+            {"urls": ["https://example.com/a"], "identities": ["acme|one|ny"]},
+            {"urls": ["https://example.com/b"]},
+        )
+        self.assertEqual(
+            merged["urls"],
+            ["https://example.com/a", "https://example.com/b"],
+        )
+        self.assertEqual(merged["identities"], ["acme|one|ny"])
 
 
 class SurvivorCeilingTest(unittest.TestCase):
