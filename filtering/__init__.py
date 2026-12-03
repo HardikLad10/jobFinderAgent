@@ -75,42 +75,103 @@ def load_seen_urls(path: Path | None = None) -> set[str]:
     raise ValueError(f"unrecognized seen-jobs format in {seen_path}")
 
 
-def load_seen_identities(path: Path | None = None) -> set[str]:
-    seen_path = path or DEFAULT_SEEN_PATH
+DEFAULT_SEEN_IDENTITY_MAX_AGE_DAYS = 30
+
+
+def _identity_max_age_days() -> int:
+    try:
+        value = load_filter_config().get("seen_identity_max_age_days")
+    except (OSError, ValueError):
+        value = None
+    return int(value) if value is not None else DEFAULT_SEEN_IDENTITY_MAX_AGE_DAYS
+
+
+def _identity_dates(raw: Any, today: str) -> dict[str, str]:
+    """Read `identities` as {identity: seen_at}. Old plain strings count as seen today."""
+    dates: dict[str, str] = {}
+    for item in raw or []:
+        if isinstance(item, dict) and item.get("identity"):
+            key, seen_at = str(item["identity"]), str(item.get("seen_at") or today)
+        elif isinstance(item, str):
+            key, seen_at = item, today
+        else:
+            continue
+        if seen_at > dates.get(key, ""):
+            dates[key] = seen_at
+    return dates
+
+
+def _identity_rows(dates: dict[str, str]) -> list[dict[str, str]]:
+    return [{"identity": key, "seen_at": dates[key]} for key in sorted(dates)]
+
+
+def _cutoff(now: datetime | None, max_age_days: int | None) -> tuple[str, str]:
+    clock = now if now is not None else datetime.now(timezone.utc)
+    days = _identity_max_age_days() if max_age_days is None else max_age_days
+    today = clock.date()
+    return today.isoformat(), (today - timedelta(days=days)).isoformat()
+
+
+def _read_seen_file(seen_path: Path) -> dict[str, Any]:
     if not seen_path.exists():
-        return set()
+        return {}
     with seen_path.open(encoding="utf-8") as f:
         data = json.load(f)
-    if isinstance(data, dict) and isinstance(data.get("identities"), list):
-        return {str(item) for item in data["identities"]}
-    return set()
+    return data if isinstance(data, dict) else {}
+
+
+def load_seen_identities(
+    path: Path | None = None,
+    *,
+    now: datetime | None = None,
+    max_age_days: int | None = None,
+) -> set[str]:
+    """Seats seen in the last `max_age_days` days (default 30, from filters.json)."""
+    today, cutoff = _cutoff(now, max_age_days)
+    data = _read_seen_file(path or DEFAULT_SEEN_PATH)
+    dates = _identity_dates(data.get("identities"), today)
+    return {key for key, seen_at in dates.items() if seen_at >= cutoff}
 
 
 def save_seen_urls(
     urls: set[str],
     path: Path | None = None,
     identities: set[str] | None = None,
+    *,
+    now: datetime | None = None,
+    max_age_days: int | None = None,
 ) -> None:
+    """Write URLs and dated identities. New identities are stamped today; expired ones drop."""
     seen_path = path or DEFAULT_SEEN_PATH
+    today, cutoff = _cutoff(now, max_age_days)
+    existing = _identity_dates(_read_seen_file(seen_path).get("identities"), today)
+    if identities is None:
+        dates = existing
+    else:
+        dates = {key: existing.get(key, today) for key in identities}
+    dates = {key: seen_at for key, seen_at in dates.items() if seen_at >= cutoff}
     seen_path.parent.mkdir(parents=True, exist_ok=True)
-    kept_identities = (
-        load_seen_identities(seen_path) if identities is None else identities
-    )
     payload: dict[str, Any] = {"urls": sorted(urls)}
-    if kept_identities:
-        payload["identities"] = sorted(kept_identities)
+    if dates:
+        payload["identities"] = _identity_rows(dates)
     seen_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
 def merge_seen_payload(current: dict[str, Any], incoming: dict[str, Any]) -> dict[str, Any]:
-    """Union two seen stores so an overlapping run does not drop the other's URLs."""
+    """Union two seen stores so an overlapping run does not drop the other's URLs.
+
+    For an identity on both sides, the later `seen_at` wins.
+    """
+    today = datetime.now(timezone.utc).date().isoformat()
     urls = {str(url) for url in current.get("urls") or []}
     urls.update(str(url) for url in incoming.get("urls") or [])
-    identities = {str(item) for item in current.get("identities") or []}
-    identities.update(str(item) for item in incoming.get("identities") or [])
+    dates = _identity_dates(current.get("identities"), today)
+    for key, seen_at in _identity_dates(incoming.get("identities"), today).items():
+        if seen_at > dates.get(key, ""):
+            dates[key] = seen_at
     payload: dict[str, Any] = {"urls": sorted(urls)}
-    if identities:
-        payload["identities"] = sorted(identities)
+    if dates:
+        payload["identities"] = _identity_rows(dates)
     return payload
 
 

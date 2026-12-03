@@ -22,7 +22,9 @@ from delivery import deliver_matches, send_email, load_env_var, DEFAULT_TO_EMAIL
 from filtering import (
     apply_survivor_ceiling,
     filter_postings,
+    load_seen_identities,
     load_seen_urls,
+    mark_results_seen,
     save_seen_urls,
 )
 from ingestion.runner import ingest_companies
@@ -179,15 +181,15 @@ def main() -> int:
 def _apply_split_seen(results: list, *, email_sent: bool) -> None:
     """Mark no after score; strong/maybe only after successful send."""
     seen = load_seen_urls()
+    identities = load_seen_identities()
     before = len(seen)
-    for result in results:
-        fit = result.fit.lower()
-        if fit == "no":
-            seen.add(result.url)
-        elif fit in {"strong", "maybe"} and email_sent:
-            seen.add(result.url)
-        # invalid/error: never ordinary seen
-    save_seen_urls(seen)
+    mark_results_seen(
+        results,
+        email_sent=email_sent,
+        urls=seen,
+        identities=identities,
+    )
+    save_seen_urls(seen, identities=identities)
     logging.info(
         "updated seen store (%d → %d urls; email_sent=%s)",
         before,

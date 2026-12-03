@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import json
+import tempfile
 import unittest
 from datetime import datetime, timezone
+from pathlib import Path
 
 from filtering import (
     FilteredJob,
@@ -11,8 +14,10 @@ from filtering import (
     filter_postings,
     job_identity,
     load_filter_config,
+    load_seen_identities,
     mark_results_seen,
     merge_seen_payload,
+    save_seen_urls,
 )
 from ingestion.schema import JobPosting
 
@@ -302,14 +307,85 @@ class SeenRecordTest(unittest.TestCase):
 
     def test_merge_unions_urls_from_overlapping_runs(self) -> None:
         merged = merge_seen_payload(
-            {"urls": ["https://example.com/a"], "identities": ["acme|one|ny"]},
+            {
+                "urls": ["https://example.com/a"],
+                "identities": [{"identity": "acme|one|ny", "seen_at": "2026-12-01"}],
+            },
             {"urls": ["https://example.com/b"]},
         )
         self.assertEqual(
             merged["urls"],
             ["https://example.com/a", "https://example.com/b"],
         )
-        self.assertEqual(merged["identities"], ["acme|one|ny"])
+        self.assertEqual(
+            merged["identities"],
+            [{"identity": "acme|one|ny", "seen_at": "2026-12-01"}],
+        )
+
+    def test_merge_keeps_later_seen_at(self) -> None:
+        merged = merge_seen_payload(
+            {"urls": [], "identities": [{"identity": "acme|one|ny", "seen_at": "2026-11-01"}]},
+            {"urls": [], "identities": [{"identity": "acme|one|ny", "seen_at": "2026-12-02"}]},
+        )
+        self.assertEqual(
+            merged["identities"],
+            [{"identity": "acme|one|ny", "seen_at": "2026-12-02"}],
+        )
+
+
+class SeenIdentityAgeTest(unittest.TestCase):
+    """A seen seat blocks reposts for 30 days, then a reopened role can be emailed."""
+
+    now = datetime(2026, 12, 31, 12, tzinfo=timezone.utc)
+    identity = job_identity("Provectus", "AI Engineer", "New York")
+
+    def _store(self, seen_at: str) -> Path:
+        path = Path(tempfile.mkdtemp()) / "seen_jobs.json"
+        path.write_text(
+            json.dumps({"urls": [], "identities": [{"identity": self.identity, "seen_at": seen_at}]}),
+            encoding="utf-8",
+        )
+        return path
+
+    def test_identity_older_than_30_days_is_forgotten(self) -> None:
+        path = self._store("2026-11-30")  # 31 days before now
+        self.assertEqual(load_seen_identities(path, now=self.now), set())
+
+    def test_identity_within_30_days_drops_new_url(self) -> None:
+        path = self._store("2026-12-02")  # 29 days before now
+        identities = load_seen_identities(path, now=self.now)
+        self.assertEqual(identities, {self.identity})
+        jobs = [
+            _job(
+                title="AI Engineer",
+                company="Provectus",
+                location="New York",
+                url="https://jobs.lever.co/provectus/new",
+                posted_date="2026-12-30T12:00:00+00:00",
+            )
+        ]
+        kept = filter_postings(
+            jobs,
+            filter_config=load_filter_config(),
+            seen_urls=set(),
+            seen_identities=identities,
+            now=self.now,
+        )
+        self.assertEqual(kept, [])
+
+    def test_plain_string_identity_is_read_as_seen_today(self) -> None:
+        path = Path(tempfile.mkdtemp()) / "seen_jobs.json"
+        path.write_text(json.dumps({"urls": [], "identities": [self.identity]}), encoding="utf-8")
+        self.assertEqual(load_seen_identities(path, now=self.now), {self.identity})
+
+    def test_save_stamps_new_identity_and_drops_expired(self) -> None:
+        path = self._store("2026-11-01")
+        save_seen_urls({"u"}, path, identities={"new|seat|chicago"}, now=self.now)
+        data = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(
+            data["identities"],
+            [{"identity": "new|seat|chicago", "seen_at": "2026-12-31"}],
+        )
 
 
 class SurvivorCeilingTest(unittest.TestCase):

@@ -60,6 +60,7 @@ class MatchResult:
     effort: str = DEFAULT_EFFORT
     input_tokens: int | None = None
     output_tokens: int | None = None
+    alias_urls: tuple[str, ...] = ()
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -162,6 +163,7 @@ def match_jobs(
                 effort=effort,
                 input_tokens=(usage or {}).get("input_tokens"),
                 output_tokens=(usage or {}).get("output_tokens"),
+                alias_urls=item.alias_urls,
             )
         )
 

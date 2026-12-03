@@ -218,5 +218,6 @@
     "itar"
   ],
   "max_age_days": 3,
-  "max_survivors": 100
+  "max_survivors": 100,
+  "seen_identity_max_age_days": 30
 }
