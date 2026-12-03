@@ -4,6 +4,12 @@ A daily, unattended job search for full-time, new-grad software roles (SWE, Forw
 
 Every morning it reads thousands of public company job boards. It filters the postings with plain rules, asks Claude whether each remaining job fits the resume, and emails the good matches.
 
+## Why it exists
+
+Job aggregators often show postings a day or more after they go live, and they mix in a lot of noise. The real work is checking dozens of company career pages by hand every day.
+
+This agent does that checking. It reads the company job boards directly, so it sees postings when they go live. Plain rules throw out jobs that don't qualify. Claude is used for only one step: deciding whether a job fits the resume.
+
 ## How it works
 
 ```
