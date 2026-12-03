@@ -1,6 +1,6 @@
 # Job Finder Agent
 
-A daily, unattended job search for new-grad and intern software roles (SWE, Forward Deployed Engineer, AI Engineer) in the US.
+A daily, unattended job search for full-time, new-grad software roles (SWE, Forward Deployed Engineer, AI Engineer) in the US.
 
 Every morning it reads thousands of public company job boards. It filters the postings with plain rules, asks Claude whether each remaining job fits the resume, and emails the good matches.
 
