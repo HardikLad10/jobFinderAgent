@@ -1,12 +1,15 @@
 # Research Park careers within-1-day reminder — personal tracking only.
-# Same single cron as Daily job search: 0 11 * * * UTC
-# (6:00 AM CDT / 5:00 AM CST). Not part of fit-matching.
+#
+# Started at 5:00 AM America/Chicago by Runhooks calling workflow_dispatch.
+# GitHub's schedule event was dropped or 7–13 hours late, so this file has no cron.
 name: Research Park reminder
 
 on:
-  schedule:
-    - cron: "0 11 * * *"
   workflow_dispatch:
+
+concurrency:
+  group: research-park-reminder
+  cancel-in-progress: false
 
 permissions:
   contents: read

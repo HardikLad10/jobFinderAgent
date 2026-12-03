@@ -1,16 +1,15 @@
 # Daily unattended job search: ingest → filter → match → email.
 #
-# Single UTC cron (no season guard): 0 11 * * * =
-#   6:00 AM CDT (summer) / 5:00 AM CST (winter).
-# Early delivery is acceptable; late (~10am) is worse. GitHub may still lag.
-# Avoid dual CDT/CST crons + allowlists — stale schedule expressions from
-# prior workflow versions can keep firing and get incorrectly skipped.
+# Started at 5:00 AM America/Chicago by Runhooks calling workflow_dispatch.
+# GitHub's schedule event was dropped or 7–13 hours late, so this file has no cron.
 name: Daily job search
 
 on:
-  schedule:
-    - cron: "0 11 * * *"
   workflow_dispatch:
+
+concurrency:
+  group: daily-job-search
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -44,18 +43,6 @@ jobs:
 
       - name: Persist seen jobs and quarantine stores
         run: |
-          changed=0
-          for f in data/seen_jobs.json data/quarantine.json; do
-            if ! git diff --quiet -- "$f"; then
-              changed=1
-            fi
-          done
-          if [ "$changed" -eq 0 ]; then
-            echo "seen_jobs.json / quarantine.json unchanged"
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/seen_jobs.json data/quarantine.json
-          git commit -m "chore: update seen jobs and quarantine after daily run"
-          git push
+          python3 scripts/push_run_state.py

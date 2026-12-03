@@ -1,13 +1,15 @@
 # Illinois CSOD within-1-day reminder — separate from main fit-matching.
 #
-# Same single cron as Daily job search: 0 11 * * * UTC
-# (6:00 AM CDT / 5:00 AM CST). No season guard — see SESSION_LOG 2026-08-07.
+# Started at 5:00 AM America/Chicago by Runhooks calling workflow_dispatch.
+# GitHub's schedule event was dropped or 7–13 hours late, so this file has no cron.
 name: Illinois CSOD reminder
 
 on:
-  schedule:
-    - cron: "0 11 * * *"
   workflow_dispatch:
+
+concurrency:
+  group: illinois-csod-reminder
+  cancel-in-progress: false
 
 permissions:
   contents: read
