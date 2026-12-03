@@ -131,6 +131,26 @@ class PushRunStateTest(unittest.TestCase):
         self.assertTrue(entry["quarantined"])
         self.assertEqual(entry["attempts"], 3)
 
+    def test_cleared_failure_lands_on_main(self) -> None:
+        """A run that clears a failure streak must not be undone by main's older count."""
+        seed = self._clone("seed2")
+        _write(seed / QUARANTINE, {"entries": [{"url": "x", "attempts": 2, "quarantined": False}]})
+        self.assertEqual(self._run(seed).returncode, 0)
+        clone = self._clone("a")
+        _write(clone / QUARANTINE, {"entries": [{"url": "x", "attempts": 0, "quarantined": False}]})
+        result = self._run(clone)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self._origin_json(QUARANTINE)["entries"][0]["attempts"], 0)
+
+    def test_unreachable_origin_fails_cleanly(self) -> None:
+        clone = self._clone("a")
+        self._add_url(clone, "u1")
+        _git(clone, "remote", "set-url", "origin", str(self.tmp / "missing.git"))
+        result = self._run(clone)
+        self.assertEqual(result.returncode, 1)
+        self.assertNotIn("Traceback", result.stderr)
+        self.assertIn("u1", json.loads((clone / SEEN).read_text())["urls"])
+
     def test_no_change_makes_no_commit(self) -> None:
         clone = self._clone("a")
         before = _git(self.tmp, "--git-dir", str(self.origin), "rev-parse", "main")

@@ -43,7 +43,9 @@ def _norm_identity_part(value: str) -> str:
 
 
 def _title_has(title_l: str, token: str) -> bool:
-    """Short alphanumeric tokens (swe, fde, sdr) match whole words only.
+    """Include tokens: short alphanumeric ones (swe, fde) match whole words only.
+
+    Exclude tokens keep plain substring matching, so 'lead' still drops 'Leader'.
 
     Plain substring matching let 'swe' match 'Roswell'. Longer tokens keep
     substring matching so 'software engineer' still matches 'software engineering'.
@@ -157,18 +159,26 @@ def save_seen_urls(
     seen_path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
-def merge_seen_payload(current: dict[str, Any], incoming: dict[str, Any]) -> dict[str, Any]:
+def merge_seen_payload(
+    current: dict[str, Any],
+    incoming: dict[str, Any],
+    *,
+    now: datetime | None = None,
+    max_age_days: int | None = None,
+) -> dict[str, Any]:
     """Union two seen stores so an overlapping run does not drop the other's URLs.
 
-    For an identity on both sides, the later `seen_at` wins.
+    For an identity on both sides, the later `seen_at` wins. Expired identities drop,
+    so pruning on save is not undone by main's older copy.
     """
-    today = datetime.now(timezone.utc).date().isoformat()
+    today, cutoff = _cutoff(now, max_age_days)
     urls = {str(url) for url in current.get("urls") or []}
     urls.update(str(url) for url in incoming.get("urls") or [])
     dates = _identity_dates(current.get("identities"), today)
     for key, seen_at in _identity_dates(incoming.get("identities"), today).items():
         if seen_at > dates.get(key, ""):
             dates[key] = seen_at
+    dates = {key: seen_at for key, seen_at in dates.items() if seen_at >= cutoff}
     payload: dict[str, Any] = {"urls": sorted(urls)}
     if dates:
         payload["identities"] = _identity_rows(dates)
@@ -281,7 +291,7 @@ def filter_postings(
         if title_include and not any(_title_has(title_l, k) for k in title_include):
             stats["title_drop"] += 1
             continue
-        if title_exclude and any(_title_has(title_l, k) for k in title_exclude):
+        if title_exclude and any(k in title_l for k in title_exclude):
             stats["title_drop"] += 1
             continue
 

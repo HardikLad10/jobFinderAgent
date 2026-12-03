@@ -204,6 +204,13 @@ class FilterHistoricalBugsTest(unittest.TestCase):
         ]
         self.assertEqual(self._kept_urls(jobs), {"u-swe-intern", "u-swe-ii"})
 
+    def test_short_exclude_token_still_matches_inside_a_word(self) -> None:
+        cfg = dict(self.cfg)
+        cfg["title_exclude_any"] = list(cfg.get("title_exclude_any", [])) + ["lead"]
+        jobs = [_job(title="Software Engineer Team Leader", url="u-leader")]
+        kept = filter_postings(jobs, filter_config=cfg, seen_urls=set(), now=self.now)
+        self.assertEqual(kept, [])
+
     def test_same_role_posted_under_several_urls_is_kept_once(self) -> None:
         """Lever clones of one seat must not each reach Claude or the email."""
         jobs = [
@@ -331,6 +338,16 @@ class SeenRecordTest(unittest.TestCase):
             merged["identities"],
             [{"identity": "acme|one|ny", "seen_at": "2026-12-02"}],
         )
+
+
+class SeenMergePruneTest(unittest.TestCase):
+    def test_merge_drops_identities_past_the_cutoff(self) -> None:
+        merged = merge_seen_payload(
+            {"urls": [], "identities": []},
+            {"urls": [], "identities": [{"identity": "old|seat|ny", "seen_at": "2026-10-01"}]},
+            now=datetime(2026, 12, 31, tzinfo=timezone.utc),
+        )
+        self.assertNotIn("identities", merged)
 
 
 class SeenIdentityAgeTest(unittest.TestCase):

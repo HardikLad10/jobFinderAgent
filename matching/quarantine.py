@@ -129,8 +129,16 @@ def clear_failure(store: dict[str, QuarantineEntry], url: str) -> None:
 def merge_quarantine_payload(
     current: dict[str, Any],
     incoming: dict[str, Any],
+    base: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Keep the higher attempt count for each URL. Quarantine sticks if either side set it."""
+    """Merge this run's quarantine (`current`) with main's (`incoming`).
+
+    With `base` (the file this run started from): a side that did not change a row
+    since base yields to the side that did, so a cleared failure streak lands.
+    When both changed a row, keep the higher attempt count; quarantine sticks.
+    """
+    if base is not None:
+        return _three_way_quarantine(current, incoming, base)
     by_url: dict[str, dict[str, Any]] = {}
     rows = list(current.get("entries") or []) + list(incoming.get("entries") or [])
     for row in rows:
@@ -153,6 +161,39 @@ def merge_quarantine_payload(
             chosen["note"] = other.get("note")
         by_url[url] = chosen
     return {"entries": [by_url[url] for url in sorted(by_url)]}
+
+
+def _rows_by_url(payload: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    return {
+        str(row["url"]): dict(row)
+        for row in payload.get("entries") or []
+        if isinstance(row, dict) and row.get("url")
+    }
+
+
+def _three_way_quarantine(
+    current: dict[str, Any],
+    incoming: dict[str, Any],
+    base: dict[str, Any],
+) -> dict[str, Any]:
+    ours, theirs, old = _rows_by_url(current), _rows_by_url(incoming), _rows_by_url(base)
+    merged: dict[str, dict[str, Any]] = {}
+    for url in set(ours) | set(theirs):
+        mine, other, was = ours.get(url), theirs.get(url), old.get(url)
+        if other == was:
+            chosen = mine
+        elif mine == was:
+            chosen = other
+        else:
+            both = {"entries": [row for row in (mine, other) if row is not None]}
+            chosen = merge_quarantine_payload(both, {})["entries"][0]
+        if chosen is not None:
+            stuck = [row for row in (mine, other, was) if row and row.get("quarantined")]
+            if stuck:
+                # A quarantined URL stays quarantined, with its highest attempt count.
+                chosen = dict(max(stuck, key=lambda row: int(row.get("attempts", 0))))
+            merged[url] = chosen
+    return {"entries": [merged[url] for url in sorted(merged)]}
 
 
 def to_public_dict(store: dict[str, QuarantineEntry]) -> dict[str, Any]:

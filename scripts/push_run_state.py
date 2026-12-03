@@ -12,6 +12,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,10 +34,19 @@ def main() -> int:
         print("seen_jobs.json / quarantine.json unchanged")
         return 0
 
+    # The quarantine merge is three-way: base is the copy this run started from,
+    # then the copy of main it last merged with.
+    base = {relative: _read_ref("HEAD", relative) for relative in FILES}
     for attempt in range(1, 4):
-        _git("fetch", "origin", "main")
+        if attempt > 1:
+            time.sleep(5)
+        fetch = subprocess.run(["git", "fetch", "origin", "main"], cwd=ROOT, check=False)
+        if fetch.returncode != 0:
+            print(f"fetch failed, retrying ({attempt}/3)", file=sys.stderr)
+            continue
+        remote = {relative: _read_ref("origin/main", relative) for relative in FILES}
         merged = {
-            relative: _union(relative, _read_json(ROOT / relative))
+            relative: _union(relative, _read_json(ROOT / relative), remote[relative], base[relative])
             for relative in FILES
         }
         _git("reset", "--hard", "origin/main")
@@ -44,6 +54,7 @@ def main() -> int:
             path = ROOT / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        base = remote
         if _dirty(FILES):
             _git("add", *FILES)
             _git("commit", "-m", COMMIT_MESSAGE)
@@ -55,17 +66,16 @@ def main() -> int:
         if push.returncode == 0:
             return 0
         print(
-            f"push rejected, merging main and retrying ({attempt}/3)",
+            f"push failed, merging main and retrying ({attempt}/3)",
             file=sys.stderr,
         )
     return 1
 
 
-def _union(relative: str, local: dict) -> dict:
-    remote = _read_origin(relative)
+def _union(relative: str, local: dict, remote: dict, base: dict) -> dict:
     if relative.endswith("seen_jobs.json"):
         return merge_seen_payload(local, remote)
-    return merge_quarantine_payload(local, remote)
+    return merge_quarantine_payload(local, remote, base)
 
 
 def _read_json(path: Path) -> dict:
@@ -75,9 +85,9 @@ def _read_json(path: Path) -> dict:
     return data if isinstance(data, dict) else {}
 
 
-def _read_origin(relative: str) -> dict:
+def _read_ref(ref: str, relative: str) -> dict:
     result = subprocess.run(
-        ["git", "show", f"origin/main:{relative}"],
+        ["git", "show", f"{ref}:{relative}"],
         cwd=ROOT,
         check=False,
         capture_output=True,
