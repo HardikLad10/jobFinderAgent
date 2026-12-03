@@ -1426,8 +1426,8 @@
     "name": "Carbon Health",
     "ats": "lever",
     "board_token": "carbonhealth",
-    "status": "resolved",
-    "notes": "Board resolved but 0 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Board resolved but 0 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/carbonhealth"
   },
   {
     "name": "Hims",
@@ -1801,14 +1801,15 @@
     "name": "Plaid",
     "ats": "lever",
     "board_token": "plaid",
-    "status": "resolved",
-    "notes": "Board resolved but 0 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Board resolved but 0 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/plaid"
   },
   {
     "name": "Marqeta",
     "ats": "greenhouse",
     "board_token": "marqeta",
-    "status": "resolved"
+    "status": "unresolved",
+    "notes": "HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/marqeta"
   },
   {
     "name": "Brex",
@@ -2048,7 +2049,8 @@
     "name": "Amplitude",
     "ats": "greenhouse",
     "board_token": "amplitude",
-    "status": "resolved"
+    "status": "unresolved",
+    "notes": "HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/amplitude"
   },
   {
     "name": "Mixpanel",
@@ -2066,7 +2068,8 @@
     "name": "Iterable",
     "ats": "greenhouse",
     "board_token": "iterable",
-    "status": "resolved"
+    "status": "unresolved",
+    "notes": "HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/iterable"
   },
   {
     "name": "Attentive",
@@ -2364,8 +2367,8 @@
     "name": "HubSpot",
     "ats": "greenhouse",
     "board_token": "hubspot",
-    "status": "resolved",
-    "notes": "Board resolved but 0 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Board resolved but 0 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/hubspot"
   },
   {
     "name": "Salesforce",
@@ -3106,7 +3109,8 @@
     "name": "Kayak",
     "ats": "greenhouse",
     "board_token": "kayak",
-    "status": "resolved"
+    "status": "unresolved",
+    "notes": "HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/kayak"
   },
   {
     "name": "Trivago",
@@ -3560,7 +3564,8 @@
     "name": "Udemy",
     "ats": "greenhouse",
     "board_token": "udemy",
-    "status": "resolved"
+    "status": "unresolved",
+    "notes": "HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/udemy"
   },
   {
     "name": "Coursera",
@@ -3586,8 +3591,8 @@
     "name": "Instructure",
     "ats": "lever",
     "board_token": "instructure",
-    "status": "resolved",
-    "notes": "Board resolved but 0 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Board resolved but 0 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/instructure"
   },
   {
     "name": "Duolingo",
@@ -5622,8 +5627,8 @@
     "name": "Amount, Inc.",
     "ats": "greenhouse",
     "board_token": "amount",
-    "status": "resolved",
-    "notes": "LCA FY2025 seed; 4 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "LCA FY2025 seed; 4 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/amount"
   },
   {
     "name": "Anaplan, Inc.",
@@ -5902,8 +5907,8 @@
     "name": "Inovalon, Inc.",
     "ats": "greenhouse",
     "board_token": "inovalon",
-    "status": "resolved",
-    "notes": "LCA FY2025 seed; 68 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "LCA FY2025 seed; 68 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/inovalon"
   },
   {
     "name": "IQVIA Inc.",
@@ -5930,8 +5935,8 @@
     "name": "LinkedIn Corporation",
     "ats": "greenhouse",
     "board_token": "linkedin",
-    "status": "resolved",
-    "notes": "LCA FY2025 seed; 53 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "LCA FY2025 seed; 53 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/linkedin"
   },
   {
     "name": "Mainspring Energy, Inc.",
@@ -6063,8 +6068,8 @@
     "name": "Philo, Inc.",
     "ats": "greenhouse",
     "board_token": "philo",
-    "status": "resolved",
-    "notes": "LCA FY2025 seed; 7 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "LCA FY2025 seed; 7 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/philo"
   },
   {
     "name": "Pindrop Security, Inc.",
@@ -6140,8 +6145,8 @@
     "name": "SafetyCulture, Inc.",
     "ats": "ashby",
     "board_token": "safetyculture",
-    "status": "resolved",
-    "notes": "LCA FY2025 seed; 31 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "LCA FY2025 seed; 31 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/safetyculture"
   },
   {
     "name": "Sign-IN Solutions INC",
@@ -6245,8 +6250,8 @@
     "name": "Thoughtworks, Inc.",
     "ats": "greenhouse",
     "board_token": "thoughtworks",
-    "status": "resolved",
-    "notes": "LCA FY2025 seed; 55 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "LCA FY2025 seed; 55 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/thoughtworks"
   },
   {
     "name": "Toradex, Inc.",
@@ -6378,8 +6383,8 @@
     "name": "Acrisure Innovation",
     "ats": "greenhouse",
     "board_token": "acrisureinnovation",
-    "status": "resolved",
-    "notes": "Built In Chicago software seed; 5 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In Chicago software seed; 5 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/acrisureinnovation"
   },
   {
     "name": "Affinitiv",
@@ -6833,8 +6838,8 @@
     "name": "Navier AI",
     "ats": "greenhouse",
     "board_token": "navierai",
-    "status": "resolved",
-    "notes": "Built In Chicago software seed; 2 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In Chicago software seed; 2 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/navierai"
   },
   {
     "name": "Nextech",
@@ -7099,8 +7104,8 @@
     "name": "Liven",
     "ats": "ashby",
     "board_token": "liven",
-    "status": "resolved",
-    "notes": "Built In adjacent metros (MIL/IND/DET) software seed; 3 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In adjacent metros (MIL/IND/DET) software seed; 3 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/liven"
   },
   {
     "name": "Mitratech",
@@ -7379,8 +7384,8 @@
     "name": "Berkadia",
     "ats": "greenhouse",
     "board_token": "berkadia",
-    "status": "resolved",
-    "notes": "Built In Chicago all-types seed; 26 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In Chicago all-types seed; 26 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/berkadia"
   },
   {
     "name": "Blue Raven Solar",
@@ -7680,8 +7685,8 @@
     "name": "ElectronX",
     "ats": "ashby",
     "board_token": "electronx",
-    "status": "resolved",
-    "notes": "Built In Chicago all-types seed; 4 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In Chicago all-types seed; 4 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/electronx"
   },
   {
     "name": "Element Critical",
@@ -7701,8 +7706,8 @@
     "name": "Entara",
     "ats": "greenhouse",
     "board_token": "entara",
-    "status": "resolved",
-    "notes": "Built In Chicago all-types seed; 1 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In Chicago all-types seed; 1 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/entara"
   },
   {
     "name": "Factor",
@@ -7932,8 +7937,8 @@
     "name": "InfoTrust",
     "ats": "greenhouse",
     "board_token": "infotrust",
-    "status": "resolved",
-    "notes": "Built In Chicago all-types seed; 1 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In Chicago all-types seed; 1 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/infotrust"
   },
   {
     "name": "Inizio Evoke",
@@ -7953,8 +7958,8 @@
     "name": "Innovid",
     "ats": "greenhouse",
     "board_token": "innovid",
-    "status": "resolved",
-    "notes": "Built In Chicago all-types seed; 18 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In Chicago all-types seed; 18 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/innovid"
   },
   {
     "name": "Inspire11",
@@ -8086,8 +8091,8 @@
     "name": "Lextech",
     "ats": "greenhouse",
     "board_token": "lextech",
-    "status": "resolved",
-    "notes": "Built In Chicago all-types seed; 10 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In Chicago all-types seed; 10 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/lextech"
   },
   {
     "name": "LG Electronics",
@@ -8191,15 +8196,15 @@
     "name": "Nansen",
     "ats": "greenhouse",
     "board_token": "nansen",
-    "status": "resolved",
-    "notes": "Built In Chicago all-types seed; 2 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In Chicago all-types seed; 2 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/nansen"
   },
   {
     "name": "Navier (Boat)",
     "ats": "greenhouse",
     "board_token": "navierboat",
-    "status": "resolved",
-    "notes": "Built In Chicago all-types seed; 8 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In Chicago all-types seed; 8 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/navierboat"
   },
   {
     "name": "Neocol",
@@ -8226,8 +8231,8 @@
     "name": "Next Street",
     "ats": "greenhouse",
     "board_token": "nextstreet",
-    "status": "resolved",
-    "notes": "Built In Chicago all-types seed; 5 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In Chicago all-types seed; 5 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/nextstreet"
   },
   {
     "name": "NinjaHoldings",
@@ -8569,8 +8574,8 @@
     "name": "Sony Honda Mobility of America",
     "ats": "greenhouse",
     "board_token": "sonyhondamobilityofamerica",
-    "status": "resolved",
-    "notes": "Built In Chicago all-types seed; 4 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In Chicago all-types seed; 4 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/sonyhondamobilityofamerica"
   },
   {
     "name": "Spaulding Ridge",
@@ -8667,8 +8672,8 @@
     "name": "ThinkMarkets",
     "ats": "greenhouse",
     "board_token": "thinkmarkets",
-    "status": "resolved",
-    "notes": "Built In Chicago all-types seed; 10 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In Chicago all-types seed; 10 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/thinkmarkets"
   },
   {
     "name": "Tie Bar",
@@ -8681,8 +8686,8 @@
     "name": "Too Good To Go",
     "ats": "greenhouse",
     "board_token": "toogoodtogo",
-    "status": "resolved",
-    "notes": "Built In Chicago all-types seed; 70 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In Chicago all-types seed; 70 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/toogoodtogo"
   },
   {
     "name": "Topel Forman LLC",
@@ -8912,8 +8917,8 @@
     "name": "BuildOps",
     "ats": "greenhouse",
     "board_token": "buildops",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 21 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 21 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/buildops"
   },
   {
     "name": "Runpod",
@@ -9122,8 +9127,8 @@
     "name": "Secureframe",
     "ats": "lever",
     "board_token": "secureframe",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 15 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 15 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/secureframe"
   },
   {
     "name": "Western Digital",
@@ -9213,8 +9218,8 @@
     "name": "Revic",
     "ats": "ashby",
     "board_token": "revic",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 6 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 6 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/revic"
   },
   {
     "name": "RevenueCat",
@@ -9318,8 +9323,8 @@
     "name": "Magical",
     "ats": "ashby",
     "board_token": "magical",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 5 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 5 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/magical"
   },
   {
     "name": "Worthix",
@@ -9353,8 +9358,8 @@
     "name": "Suger",
     "ats": "lever",
     "board_token": "suger",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 13 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 13 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/suger"
   },
   {
     "name": "HumanSignal",
@@ -9374,8 +9379,8 @@
     "name": "A.Team",
     "ats": "ashby",
     "board_token": "ateam",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 2 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 2 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/ateam"
   },
   {
     "name": "Archil",
@@ -9437,8 +9442,8 @@
     "name": "Cleric",
     "ats": "ashby",
     "board_token": "cleric",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 1 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 1 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/cleric"
   },
   {
     "name": "Office Hours",
@@ -9549,8 +9554,8 @@
     "name": "Zinier",
     "ats": "breezy",
     "board_token": "zinier",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 26 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 26 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was breezy/zinier"
   },
   {
     "name": "ZestyAI",
@@ -9598,8 +9603,8 @@
     "name": "Polar Analytics",
     "ats": "ashby",
     "board_token": "polaranalytics",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 5 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 5 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/polaranalytics"
   },
   {
     "name": "Blink UX",
@@ -9787,8 +9792,8 @@
     "name": "Featherless AI",
     "ats": "ashby",
     "board_token": "featherlessai",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 17 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 17 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/featherlessai"
   },
   {
     "name": "Luma AI",
@@ -10018,8 +10023,8 @@
     "name": "Joyride Autos",
     "ats": "lever",
     "board_token": "joyrideautos",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 9 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 9 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/joyrideautos"
   },
   {
     "name": "Hubilo Softech Private Limited",
@@ -10074,8 +10079,8 @@
     "name": "Kaluza",
     "ats": "greenhouse",
     "board_token": "kaluza",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 35 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 35 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/kaluza"
   },
   {
     "name": "Code and Theory",
@@ -10270,8 +10275,8 @@
     "name": "Waterfall",
     "ats": "lever",
     "board_token": "waterfall",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 6 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 6 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/waterfall"
   },
   {
     "name": "Equip",
@@ -10340,8 +10345,8 @@
     "name": "Aircall",
     "ats": "lever",
     "board_token": "aircall",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 77 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 77 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/aircall"
   },
   {
     "name": "Anrok",
@@ -10389,8 +10394,8 @@
     "name": "Rockbot",
     "ats": "greenhouse",
     "board_token": "rockbot",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 4 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 4 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/rockbot"
   },
   {
     "name": "Qualia",
@@ -10403,8 +10408,8 @@
     "name": "Anything",
     "ats": "ashby",
     "board_token": "anything",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 4 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 4 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/anything"
   },
   {
     "name": "NationGraph",
@@ -10578,8 +10583,8 @@
     "name": "Browserbase",
     "ats": "ashby",
     "board_token": "browserbase",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 9 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 9 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/browserbase"
   },
   {
     "name": "Hyperbound",
@@ -10767,8 +10772,8 @@
     "name": "Cocoon",
     "ats": "greenhouse",
     "board_token": "cocoon",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 2 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 2 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/cocoon"
   },
   {
     "name": "Ashby",
@@ -11194,8 +11199,8 @@
     "name": "Crossing Minds",
     "ats": "lever",
     "board_token": "crossing-minds",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 4 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 4 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/crossing-minds"
   },
   {
     "name": "RhythmScience Inc.",
@@ -11481,8 +11486,8 @@
     "name": "Scout AI",
     "ats": "greenhouse",
     "board_token": "scoutai",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 28 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 28 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/scoutai"
   },
   {
     "name": "Grove Collaborative",
@@ -11516,8 +11521,8 @@
     "name": "Kunai",
     "ats": "greenhouse",
     "board_token": "kunai",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 15 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 15 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/kunai"
   },
   {
     "name": "Reach",
@@ -11593,8 +11598,8 @@
     "name": "Atheneum",
     "ats": "recruitee",
     "board_token": "atheneum",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 5 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 5 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/atheneum"
   },
   {
     "name": "Keystone",
@@ -11705,8 +11710,8 @@
     "name": "Arkose Labs",
     "ats": "greenhouse",
     "board_token": "arkoselabs",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 4 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 4 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/arkoselabs"
   },
   {
     "name": "Sisense",
@@ -11740,8 +11745,8 @@
     "name": "Silverline",
     "ats": "recruitee",
     "board_token": "silverline",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 5 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 5 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/silverline"
   },
   {
     "name": "Level Access",
@@ -11824,8 +11829,8 @@
     "name": "Carbon Robotics",
     "ats": "greenhouse",
     "board_token": "carbonrobotics",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 17 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 17 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/carbonrobotics"
   },
   {
     "name": "Grow Therapy",
@@ -12153,15 +12158,15 @@
     "name": "SpaceCurve",
     "ats": "ashby",
     "board_token": "spacecurve",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 1 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 1 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/spacecurve"
   },
   {
     "name": "Edifecs",
     "ats": "recruitee",
     "board_token": "edifecs",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 3 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 3 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/edifecs"
   },
   {
     "name": "Spectrum Effect",
@@ -12363,8 +12368,8 @@
     "name": "Cedar",
     "ats": "ashby",
     "board_token": "cedar",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 3 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 3 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/cedar"
   },
   {
     "name": "Trumid",
@@ -12559,8 +12564,8 @@
     "name": "Fresha",
     "ats": "lever",
     "board_token": "fresha",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 153 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 153 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/fresha"
   },
   {
     "name": "Volca",
@@ -13588,8 +13593,8 @@
     "name": "Norm Ai",
     "ats": "ashby",
     "board_token": "norm-ai",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 19 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 19 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/norm-ai"
   },
   {
     "name": "Mednet",
@@ -13602,8 +13607,8 @@
     "name": "MINDBODY",
     "ats": "greenhouse",
     "board_token": "mindbody",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 24 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 24 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/mindbody"
   },
   {
     "name": "Hypha",
@@ -14316,15 +14321,15 @@
     "name": "Applied Labs",
     "ats": "ashby",
     "board_token": "appliedlabs",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 3 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 3 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/appliedlabs"
   },
   {
     "name": "Mediaocean",
     "ats": "greenhouse",
     "board_token": "mediaocean",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 2 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 2 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/mediaocean"
   },
   {
     "name": "Confiant",
@@ -14393,8 +14398,8 @@
     "name": "Within",
     "ats": "ashby",
     "board_token": "within",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 14 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 14 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/within"
   },
   {
     "name": "Adonis",
@@ -14561,8 +14566,8 @@
     "name": "Meltwater",
     "ats": "recruitee",
     "board_token": "meltwater",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 2 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 2 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/meltwater"
   },
   {
     "name": "Healthie",
@@ -14680,8 +14685,8 @@
     "name": "Fundraise Up",
     "ats": "greenhouse",
     "board_token": "fundraiseup",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 48 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 48 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/fundraiseup"
   },
   {
     "name": "Novidea",
@@ -14904,8 +14909,8 @@
     "name": "Block Renovation",
     "ats": "greenhouse",
     "board_token": "blockrenovation",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 1 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 1 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/blockrenovation"
   },
   {
     "name": "Everway",
@@ -15051,15 +15056,15 @@
     "name": "OneStudyTeam",
     "ats": "greenhouse",
     "board_token": "onestudyteam",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 5 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 5 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/onestudyteam"
   },
   {
     "name": "Overstory",
     "ats": "greenhouse",
     "board_token": "overstory",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 10 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 10 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/overstory"
   },
   {
     "name": "Brain Co.",
@@ -15275,8 +15280,8 @@
     "name": "Cybereason",
     "ats": "greenhouse",
     "board_token": "cybereason",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 5 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 5 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/cybereason"
   },
   {
     "name": "Apiiro",
@@ -15485,8 +15490,8 @@
     "name": "Latch",
     "ats": "lever",
     "board_token": "latch",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 2 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 2 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/latch"
   },
   {
     "name": "AI Foundry",
@@ -15520,8 +15525,8 @@
     "name": "BlueConic",
     "ats": "greenhouse",
     "board_token": "blueconic",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 3 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 3 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/blueconic"
   },
   {
     "name": "RStudio",
@@ -15590,8 +15595,8 @@
     "name": "Swoop App",
     "ats": "ashby",
     "board_token": "swoopapp",
-    "status": "resolved",
-    "notes": "Built In hub metros software seed; 7 jobs at discovery; needs spot-check."
+    "status": "unresolved",
+    "notes": "Built In hub metros software seed; 7 jobs at discovery; needs spot-check. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/swoopapp"
   },
   {
     "name": "Spectrum",
@@ -15737,8 +15742,8 @@
     "name": "Outpost Space",
     "ats": "greenhouse",
     "board_token": "outpostspace",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 17 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 17 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/outpostspace"
   },
   {
     "name": "Terakeet",
@@ -16038,8 +16043,8 @@
     "name": "MetLife",
     "ats": "lever",
     "board_token": "metlife",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 39 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 39 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/metlife"
   },
   {
     "name": "eClinical Solutions",
@@ -16136,8 +16141,8 @@
     "name": "Allen Control Systems",
     "ats": "greenhouse",
     "board_token": "allencontrolsystems",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 68 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 68 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/allencontrolsystems"
   },
   {
     "name": "Hilton",
@@ -16304,8 +16309,8 @@
     "name": "Quincus",
     "ats": "lever",
     "board_token": "quincus",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/quincus"
   },
   {
     "name": "Renuity",
@@ -16367,8 +16372,8 @@
     "name": "Tailwind",
     "ats": "ashby",
     "board_token": "tailwind",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 6 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 6 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/tailwind"
   },
   {
     "name": "Housing Forward",
@@ -16892,8 +16897,8 @@
     "name": "Atria Group LLC",
     "ats": "ashby",
     "board_token": "atria",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 10 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 10 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/atria"
   },
   {
     "name": "Smartkarma",
@@ -16983,8 +16988,8 @@
     "name": "Xage Security",
     "ats": "lever",
     "board_token": "xage-security",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 10 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 10 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/xage-security"
   },
   {
     "name": "Axsome Therapeutics, Inc.",
@@ -16997,8 +17002,8 @@
     "name": "Axiom Trade",
     "ats": "ashby",
     "board_token": "axiom-trade",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 5 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 5 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/axiom-trade"
   },
   {
     "name": "Hightop Health",
@@ -17466,8 +17471,8 @@
     "name": "Docsumo",
     "ats": "lever",
     "board_token": "docsumo",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 7 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 7 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/docsumo"
   },
   {
     "name": "Arena Magazine",
@@ -17823,8 +17828,8 @@
     "name": "Forum One",
     "ats": "greenhouse",
     "board_token": "forumone",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/forumone"
   },
   {
     "name": "WISEcode",
@@ -18054,8 +18059,8 @@
     "name": "HTL Freight",
     "ats": "ashby",
     "board_token": "htlfreight",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/htlfreight"
   },
   {
     "name": "Barbaricum",
@@ -18390,8 +18395,8 @@
     "name": "Firetiger",
     "ats": "ashby",
     "board_token": "firetiger",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 4 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 4 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/firetiger"
   },
   {
     "name": "Aptos Labs",
@@ -18467,8 +18472,8 @@
     "name": "Dunkin'",
     "ats": "recruitee",
     "board_token": "dunkin",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/dunkin"
   },
   {
     "name": "Ember AI",
@@ -19048,8 +19053,8 @@
     "name": "Covera Health",
     "ats": "greenhouse",
     "board_token": "coverahealth",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 10 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 10 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/coverahealth"
   },
   {
     "name": "TaraVista Behavioral Health Center",
@@ -19160,8 +19165,8 @@
     "name": "Frisbii",
     "ats": "recruitee",
     "board_token": "frisbii",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 3 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 3 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/frisbii"
   },
   {
     "name": "Sierra",
@@ -19636,8 +19641,8 @@
     "name": "Smallpdf",
     "ats": "ashby",
     "board_token": "smallpdf",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/smallpdf"
   },
   {
     "name": "Orbital Sidekick",
@@ -19762,8 +19767,8 @@
     "name": "Substrate Bio",
     "ats": "ashby",
     "board_token": "substrate-bio",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 5 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 5 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/substrate-bio"
   },
   {
     "name": "Drivemode",
@@ -19811,8 +19816,8 @@
     "name": "Cloverly",
     "ats": "greenhouse",
     "board_token": "cloverly",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/cloverly"
   },
   {
     "name": "Pharmacy1st Health",
@@ -20679,8 +20684,8 @@
     "name": "Immunefi",
     "ats": "greenhouse",
     "board_token": "immunefi",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/immunefi"
   },
   {
     "name": "Re-Bath",
@@ -21008,8 +21013,8 @@
     "name": "Axiad",
     "ats": "greenhouse",
     "board_token": "axiad",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 7 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 7 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/axiad"
   },
   {
     "name": "Octopus Legacy",
@@ -21218,8 +21223,8 @@
     "name": "Tightrope",
     "ats": "ashby",
     "board_token": "tightrope",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/tightrope"
   },
   {
     "name": "Catio",
@@ -21253,8 +21258,8 @@
     "name": "Ferrum College",
     "ats": "recruitee",
     "board_token": "ferrumcollege",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/ferrumcollege"
   },
   {
     "name": "Hummingbird Scientific",
@@ -21918,8 +21923,8 @@
     "name": "Fractile",
     "ats": "greenhouse",
     "board_token": "fractile",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 37 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 37 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/fractile"
   },
   {
     "name": "Bowers & Wilkins",
@@ -21953,8 +21958,8 @@
     "name": "Progeny",
     "ats": "recruitee",
     "board_token": "progeny",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/progeny"
   },
   {
     "name": "Midjourney",
@@ -22240,8 +22245,8 @@
     "name": "Willow Health Inc.",
     "ats": "ashby",
     "board_token": "willow-health",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 6 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 6 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/willow-health"
   },
   {
     "name": "Advancy",
@@ -22450,8 +22455,8 @@
     "name": "AO Globe Life",
     "ats": "recruitee",
     "board_token": "aoglobelife",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/aoglobelife"
   },
   {
     "name": "Sayari",
@@ -22492,8 +22497,8 @@
     "name": "FE International",
     "ats": "greenhouse",
     "board_token": "feinternational",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 3 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 3 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/feinternational"
   },
   {
     "name": "Evervault",
@@ -22506,8 +22511,8 @@
     "name": "Clarity AI",
     "ats": "greenhouse",
     "board_token": "clarityai",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 4 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 4 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/clarityai"
   },
   {
     "name": "Lingraphica",
@@ -22541,15 +22546,15 @@
     "name": "Nothing",
     "ats": "greenhouse",
     "board_token": "nothing",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 7 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 7 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/nothing"
   },
   {
     "name": "Playlist",
     "ats": "greenhouse",
     "board_token": "playlist",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 24 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 24 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/playlist"
   },
   {
     "name": "Access Softek",
@@ -23073,8 +23078,8 @@
     "name": "Nava Benefits",
     "ats": "ashby",
     "board_token": "nava-benefits",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 4 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 4 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/nava-benefits"
   },
   {
     "name": "Homzmart",
@@ -24116,8 +24121,8 @@
     "name": "Insight Assurance",
     "ats": "greenhouse",
     "board_token": "insightassurance",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 5 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 5 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/insightassurance"
   },
   {
     "name": "Nexxen",
@@ -24263,8 +24268,8 @@
     "name": "Dubber",
     "ats": "greenhouse",
     "board_token": "dubber",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 3 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 3 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/dubber"
   },
   {
     "name": "Blockdaemon",
@@ -24312,8 +24317,8 @@
     "name": "Isidor",
     "ats": "greenhouse",
     "board_token": "isidor",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 4 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 4 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/isidor"
   },
   {
     "name": "Generator Health",
@@ -24508,8 +24513,8 @@
     "name": "Multiplier",
     "ats": "recruitee",
     "board_token": "multiplier",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/multiplier"
   },
   {
     "name": "Source Meridian",
@@ -25264,8 +25269,8 @@
     "name": "Pathways",
     "ats": "ashby",
     "board_token": "pathways",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/pathways"
   },
   {
     "name": "Orakl Oncology",
@@ -26216,8 +26221,8 @@
     "name": "Clarity",
     "ats": "ashby",
     "board_token": "clarity",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 4 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 4 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/clarity"
   },
   {
     "name": "Odys Aviation",
@@ -26244,8 +26249,8 @@
     "name": "Nectar Social",
     "ats": "ashby",
     "board_token": "nectar-social",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 19 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 19 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/nectar-social"
   },
   {
     "name": "Nexithon",
@@ -27021,8 +27026,8 @@
     "name": "AI Squared",
     "ats": "greenhouse",
     "board_token": "aisquared",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 8 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 8 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/aisquared"
   },
   {
     "name": "Mento",
@@ -27161,8 +27166,8 @@
     "name": "Samsung",
     "ats": "recruitee",
     "board_token": "samsung",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/samsung"
   },
   {
     "name": "Sentinel Devices",
@@ -27672,8 +27677,8 @@
     "name": "Genmo",
     "ats": "ashby",
     "board_token": "genmo",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 5 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 5 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/genmo"
   },
   {
     "name": "Eudia",
@@ -27889,8 +27894,8 @@
     "name": "Harmony",
     "ats": "lever",
     "board_token": "harmony",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 9 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 9 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/harmony"
   },
   {
     "name": "Winona",
@@ -27987,8 +27992,8 @@
     "name": "ClassPass",
     "ats": "greenhouse",
     "board_token": "classpass",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 33 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 33 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/classpass"
   },
   {
     "name": "Amol Technologies",
@@ -28176,8 +28181,8 @@
     "name": "Saas Labs",
     "ats": "recruitee",
     "board_token": "saaslabs",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/saaslabs"
   },
   {
     "name": "Alabama Oncology",
@@ -28407,8 +28412,8 @@
     "name": "Amdaris",
     "ats": "greenhouse",
     "board_token": "amdaris",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 10 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 10 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/amdaris"
   },
   {
     "name": "Nebius",
@@ -28442,8 +28447,8 @@
     "name": "DNSFilter",
     "ats": "greenhouse",
     "board_token": "dnsfilter",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 7 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 7 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/dnsfilter"
   },
   {
     "name": "The PAM Firm, Inc",
@@ -28736,8 +28741,8 @@
     "name": "Coreflow",
     "ats": "ashby",
     "board_token": "coreflow",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 8 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 8 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/coreflow"
   },
   {
     "name": "Divergent",
@@ -29394,8 +29399,8 @@
     "name": "CITCON",
     "ats": "lever",
     "board_token": "citcon",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/citcon"
   },
   {
     "name": "Connexure",
@@ -29478,8 +29483,8 @@
     "name": "Overmind",
     "ats": "lever",
     "board_token": "overmind",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 3 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 3 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/overmind"
   },
   {
     "name": "Avela",
@@ -29632,8 +29637,8 @@
     "name": "Building Swell, Inc.",
     "ats": "lever",
     "board_token": "buildingswell",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/buildingswell"
   },
   {
     "name": "Quantum",
@@ -30052,8 +30057,8 @@
     "name": "Mandrel, Inc.",
     "ats": "ashby",
     "board_token": "mandrel",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/mandrel"
   },
   {
     "name": "Tripexpert Inc.",
@@ -30283,8 +30288,8 @@
     "name": "Mednow",
     "ats": "lever",
     "board_token": "mednow",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 3 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 3 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/mednow"
   },
   {
     "name": "Paramo Technologies",
@@ -30388,8 +30393,8 @@
     "name": "Kinetic",
     "ats": "ashby",
     "board_token": "kinetic",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/kinetic"
   },
   {
     "name": "Pillar Technology",
@@ -30444,8 +30449,8 @@
     "name": "Linkt",
     "ats": "ashby",
     "board_token": "linkt",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/linkt"
   },
   {
     "name": "Rejuvenx",
@@ -30899,8 +30904,8 @@
     "name": "Spine Media",
     "ats": "lever",
     "board_token": "spine-media",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/spine-media"
   },
   {
     "name": "UNStudio",
@@ -30990,8 +30995,8 @@
     "name": "Workyard",
     "ats": "ashby",
     "board_token": "workyard",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 6 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 6 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/workyard"
   },
   {
     "name": "Longbridge Financial",
@@ -31200,8 +31205,8 @@
     "name": "Tribe.xyz",
     "ats": "recruitee",
     "board_token": "tribexyz",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 3 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 3 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/tribexyz"
   },
   {
     "name": "Hill House Home",
@@ -31291,8 +31296,8 @@
     "name": "Weekday, Inc.",
     "ats": "recruitee",
     "board_token": "weekday",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/weekday"
   },
   {
     "name": "Qawafel",
@@ -31452,8 +31457,8 @@
     "name": "Green Irony",
     "ats": "greenhouse",
     "board_token": "greenirony",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 3 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 3 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/greenirony"
   },
   {
     "name": "PIVOT, Inc.",
@@ -31606,8 +31611,8 @@
     "name": "Crescendo Health",
     "ats": "greenhouse",
     "board_token": "crescendohealth",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 3 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 3 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/crescendohealth"
   },
   {
     "name": "GeekyDrop",
@@ -31725,8 +31730,8 @@
     "name": "Dev Partners",
     "ats": "recruitee",
     "board_token": "devpartners",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 3 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 3 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/devpartners"
   },
   {
     "name": "Elmleigh Electrical Systems Limited",
@@ -31830,8 +31835,8 @@
     "name": "Autonomous",
     "ats": "lever",
     "board_token": "autonomous",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/autonomous"
   },
   {
     "name": "Wavetronix",
@@ -32768,8 +32773,8 @@
     "name": "Paires",
     "ats": "ashby",
     "board_token": "paires",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 10 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 10 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/paires"
   },
   {
     "name": "FirstSteps for Kids, Inc.",
@@ -32810,8 +32815,8 @@
     "name": "Doctolib",
     "ats": "greenhouse",
     "board_token": "doctolib",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 155 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 155 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/doctolib"
   },
   {
     "name": "Fractal Power",
@@ -33006,8 +33011,8 @@
     "name": "BlueCrest Capital Management",
     "ats": "greenhouse",
     "board_token": "bluecrestcapitalmanagement",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 7 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 7 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/bluecrestcapitalmanagement"
   },
   {
     "name": "Domino Data Lab",
@@ -33048,8 +33053,8 @@
     "name": "Chooose",
     "ats": "lever",
     "board_token": "chooose",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 6 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 6 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/chooose"
   },
   {
     "name": "Professional Nurse Partners",
@@ -33503,8 +33508,8 @@
     "name": "Confluera",
     "ats": "lever",
     "board_token": "confluera",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 11 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 11 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/confluera"
   },
   {
     "name": "Capital on Tap",
@@ -33531,8 +33536,8 @@
     "name": "Kambi Group plc",
     "ats": "greenhouse",
     "board_token": "kambi",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 8 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 8 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/kambi"
   },
   {
     "name": "MasterControl",
@@ -33657,8 +33662,8 @@
     "name": "Funded.club",
     "ats": "greenhouse",
     "board_token": "fundedclub",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 7 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 7 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/fundedclub"
   },
   {
     "name": "Vision Invest",
@@ -34133,8 +34138,8 @@
     "name": "Anine Bing Corporation",
     "ats": "greenhouse",
     "board_token": "aninebing",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 18 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 18 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/aninebing"
   },
   {
     "name": "Stigg",
@@ -34280,8 +34285,8 @@
     "name": "WelcomeLend",
     "ats": "greenhouse",
     "board_token": "welcomelend",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 4 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 4 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/welcomelend"
   },
   {
     "name": "Mesh Optical Technologies",
@@ -34882,8 +34887,8 @@
     "name": "Molecule AG",
     "ats": "ashby",
     "board_token": "molecule",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 4 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 4 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/molecule"
   },
   {
     "name": "Liquid AI",
@@ -35344,8 +35349,8 @@
     "name": "AnalogFolk",
     "ats": "lever",
     "board_token": "analogfolk",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/analogfolk"
   },
   {
     "name": "Authenticx",
@@ -36569,8 +36574,8 @@
     "name": "Decisions",
     "ats": "greenhouse",
     "board_token": "decisions",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/decisions"
   },
   {
     "name": "GoNetspeed",
@@ -36590,8 +36595,8 @@
     "name": "Beside",
     "ats": "ashby",
     "board_token": "beside",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/beside"
   },
   {
     "name": "Companial",
@@ -36905,8 +36910,8 @@
     "name": "Skin Laundry",
     "ats": "greenhouse",
     "board_token": "skinlaundry",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 45 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 45 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/skinlaundry"
   },
   {
     "name": "RemodelBoom",
@@ -37248,8 +37253,8 @@
     "name": "GovWorx",
     "ats": "ashby",
     "board_token": "govworx",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 6 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 6 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/govworx"
   },
   {
     "name": "Ethena",
@@ -37290,8 +37295,8 @@
     "name": "MintMCP",
     "ats": "ashby",
     "board_token": "mintmcp",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 6 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 6 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/mintmcp"
   },
   {
     "name": "VAM Systems",
@@ -37983,8 +37988,8 @@
     "name": "Epistemix",
     "ats": "ashby",
     "board_token": "epistemix",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 6 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 6 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/epistemix"
   },
   {
     "name": "PostEra",
@@ -38193,8 +38198,8 @@
     "name": "Adzuna",
     "ats": "recruitee",
     "board_token": "adzuna",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/adzuna"
   },
   {
     "name": "Traackr",
@@ -38431,8 +38436,8 @@
     "name": "BrightSign LLC",
     "ats": "greenhouse",
     "board_token": "brightsign",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/brightsign"
   },
   {
     "name": "AsiaOppo",
@@ -38837,8 +38842,8 @@
     "name": "Paradigm",
     "ats": "greenhouse",
     "board_token": "paradigm",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/paradigm"
   },
   {
     "name": "Expedient Home Health Care",
@@ -39019,8 +39024,8 @@
     "name": "Cassi Home",
     "ats": "ashby",
     "board_token": "cassihome",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 4 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 4 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/cassihome"
   },
   {
     "name": "Reolink",
@@ -39082,8 +39087,8 @@
     "name": "Koin Limited",
     "ats": "recruitee",
     "board_token": "koinlimited",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/koinlimited"
   },
   {
     "name": "Shields Health Solutions",
@@ -39096,8 +39101,8 @@
     "name": "Alpic",
     "ats": "ashby",
     "board_token": "alpic",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 8 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 8 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/alpic"
   },
   {
     "name": "Seek Now",
@@ -39187,8 +39192,8 @@
     "name": "Beacon Software",
     "ats": "ashby",
     "board_token": "beaconsoftware",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 48 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 48 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/beaconsoftware"
   },
   {
     "name": "Welltech",
@@ -39530,8 +39535,8 @@
     "name": "Growe",
     "ats": "greenhouse",
     "board_token": "growe",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 13 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 13 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/growe"
   },
   {
     "name": "Lane Capital Partners",
@@ -39726,8 +39731,8 @@
     "name": "Shaper Capital",
     "ats": "greenhouse",
     "board_token": "shapercapital",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 4 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 4 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/shapercapital"
   },
   {
     "name": "Boulder Care",
@@ -39768,8 +39773,8 @@
     "name": "Coinhako",
     "ats": "ashby",
     "board_token": "coinhako",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 8 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 8 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/coinhako"
   },
   {
     "name": "PDI Technologies",
@@ -40055,8 +40060,8 @@
     "name": "BellaCanvas",
     "ats": "greenhouse",
     "board_token": "bellacanvas",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/bellacanvas"
   },
   {
     "name": "Heart Aerospace",
@@ -40125,8 +40130,8 @@
     "name": "Prophecy Gov",
     "ats": "ashby",
     "board_token": "prophecygov",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/prophecygov"
   },
   {
     "name": "Health Federation of Philadelphia",
@@ -40993,8 +40998,8 @@
     "name": "Aditude",
     "ats": "ashby",
     "board_token": "aditude",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 3 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 3 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/aditude"
   },
   {
     "name": "Oddball",
@@ -42554,8 +42559,8 @@
     "name": "Sportradar Group AG",
     "ats": "greenhouse",
     "board_token": "sportradar",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/sportradar"
   },
   {
     "name": "Virtuagym",
@@ -42799,8 +42804,8 @@
     "name": "7shifts",
     "ats": "greenhouse",
     "board_token": "7shifts",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 14 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 14 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/7shifts"
   },
   {
     "name": "Chai Discovery",
@@ -42834,8 +42839,8 @@
     "name": "Ameba",
     "ats": "ashby",
     "board_token": "ameba",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/ameba"
   },
   {
     "name": "Hooli Software",
@@ -43016,8 +43021,8 @@
     "name": "Capi Money",
     "ats": "ashby",
     "board_token": "capimoney",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 7 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 7 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/capimoney"
   },
   {
     "name": "CID Design Group",
@@ -43079,8 +43084,8 @@
     "name": "EyeTell, Inc.",
     "ats": "ashby",
     "board_token": "eyetell",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 15 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 15 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/eyetell"
   },
   {
     "name": "Beeline Medicines",
@@ -43527,8 +43532,8 @@
     "name": "StackCommerce",
     "ats": "greenhouse",
     "board_token": "stackcommerce",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 4 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 4 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/stackcommerce"
   },
   {
     "name": "Xperteks",
@@ -43674,8 +43679,8 @@
     "name": "Giga Energy",
     "ats": "greenhouse",
     "board_token": "gigaenergy",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 59 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 59 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/gigaenergy"
   },
   {
     "name": "Tandem PV",
@@ -43982,8 +43987,8 @@
     "name": "Hargrove Firm",
     "ats": "ashby",
     "board_token": "hargrove-firm",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 7 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 7 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/hargrove-firm"
   },
   {
     "name": "Stake",
@@ -44073,8 +44078,8 @@
     "name": "KODE Labs",
     "ats": "recruitee",
     "board_token": "kodelabs",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/kodelabs"
   },
   {
     "name": "Motus Marketing",
@@ -44262,8 +44267,8 @@
     "name": "favorited",
     "ats": "ashby",
     "board_token": "favorited",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 12 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 12 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/favorited"
   },
   {
     "name": "GILLIG",
@@ -44346,8 +44351,8 @@
     "name": "SunnyData",
     "ats": "ashby",
     "board_token": "sunnydata",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 37 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 37 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/sunnydata"
   },
   {
     "name": "Dakota",
@@ -44402,8 +44407,8 @@
     "name": "Cruva",
     "ats": "ashby",
     "board_token": "cruva",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 6 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 6 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/cruva"
   },
   {
     "name": "ShareGate",
@@ -44745,8 +44750,8 @@
     "name": "Good Job Games",
     "ats": "greenhouse",
     "board_token": "goodjobgames",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 31 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 31 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/goodjobgames"
   },
   {
     "name": "Foundational",
@@ -45165,8 +45170,8 @@
     "name": "Autopilot",
     "ats": "recruitee",
     "board_token": "autopilot",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/autopilot"
   },
   {
     "name": "Hartbeat, LLC",
@@ -45907,8 +45912,8 @@
     "name": "Anchanto",
     "ats": "greenhouse",
     "board_token": "anchanto",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 9 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 9 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/anchanto"
   },
   {
     "name": "Right Formula LTD",
@@ -46145,8 +46150,8 @@
     "name": "TrueLayer",
     "ats": "greenhouse",
     "board_token": "truelayer",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 3 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 3 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/truelayer"
   },
   {
     "name": "Alto-Shaam, Inc",
@@ -46523,8 +46528,8 @@
     "name": "C Speed LLC",
     "ats": "greenhouse",
     "board_token": "cspeed",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 22 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 22 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/cspeed"
   },
   {
     "name": "Howard Hanna Real Estate Services",
@@ -46768,8 +46773,8 @@
     "name": "Cygnify",
     "ats": "ashby",
     "board_token": "cygnify",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 57 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 57 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/cygnify"
   },
   {
     "name": "Warner Music Benelux",
@@ -46999,8 +47004,8 @@
     "name": "Herrera Headhunters",
     "ats": "recruitee",
     "board_token": "herreraheadhunters",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/herreraheadhunters"
   },
   {
     "name": "MoeGo",
@@ -47076,8 +47081,8 @@
     "name": "Urban Sports Club",
     "ats": "greenhouse",
     "board_token": "urbansportsclub",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 4 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 4 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/urbansportsclub"
   },
   {
     "name": "Workit Health",
@@ -47139,8 +47144,8 @@
     "name": "Dawn Aerospace",
     "ats": "greenhouse",
     "board_token": "dawnaerospace",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 20 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 20 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/dawnaerospace"
   },
   {
     "name": "Movley",
@@ -47965,8 +47970,8 @@
     "name": "GROPYUS",
     "ats": "greenhouse",
     "board_token": "gropyus",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 88 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 88 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/gropyus"
   },
   {
     "name": "SPIN Global",
@@ -48819,8 +48824,8 @@
     "name": "CrowdSec",
     "ats": "recruitee",
     "board_token": "crowdsec",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/crowdsec"
   },
   {
     "name": "WestCoast Children's Clinic",
@@ -49106,8 +49111,8 @@
     "name": "Emtrain",
     "ats": "greenhouse",
     "board_token": "emtrain",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/emtrain"
   },
   {
     "name": "RedCircle",
@@ -49526,8 +49531,8 @@
     "name": "Tolken",
     "ats": "ashby",
     "board_token": "tolken",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 4 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 4 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/tolken"
   },
   {
     "name": "Zoa Rental",
@@ -49869,8 +49874,8 @@
     "name": "Everstream Analytics",
     "ats": "greenhouse",
     "board_token": "everstreamanalytics",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/everstreamanalytics"
   },
   {
     "name": "Weiss Asset Management",
@@ -50037,8 +50042,8 @@
     "name": "HyphaMetrics",
     "ats": "ashby",
     "board_token": "hyphametrics",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/hyphametrics"
   },
   {
     "name": "Tekmetric",
@@ -50114,8 +50119,8 @@
     "name": "Celero Commerce",
     "ats": "lever",
     "board_token": "celerocommerce",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 7 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 7 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/celerocommerce"
   },
   {
     "name": "Scan.com",
@@ -50275,8 +50280,8 @@
     "name": "Debiopharm",
     "ats": "recruitee",
     "board_token": "debiopharm",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/debiopharm"
   },
   {
     "name": "Pulmovant",
@@ -50541,8 +50546,8 @@
     "name": "ILLUIN Technology",
     "ats": "recruitee",
     "board_token": "illuintechnology",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/illuintechnology"
   },
   {
     "name": "Brown & Brown",
@@ -50583,8 +50588,8 @@
     "name": "Slingshot Aerospace",
     "ats": "greenhouse",
     "board_token": "slingshotaerospace",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 3 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 3 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/slingshotaerospace"
   },
   {
     "name": "Skiffra",
@@ -50968,8 +50973,8 @@
     "name": "Shuttle Labs, Inc.",
     "ats": "ashby",
     "board_token": "shuttlelabs",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 3 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 3 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/shuttlelabs"
   },
   {
     "name": "Sora Union",
@@ -51318,8 +51323,8 @@
     "name": "VidRush",
     "ats": "ashby",
     "board_token": "vidrush",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 5 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 5 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/vidrush"
   },
   {
     "name": "Activate",
@@ -51500,15 +51505,15 @@
     "name": "Relay",
     "ats": "lever",
     "board_token": "relay",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 3 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 3 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/relay"
   },
   {
     "name": "Griffin Funding",
     "ats": "recruitee",
     "board_token": "griffinfunding",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/griffinfunding"
   },
   {
     "name": "Converge Strategies, LLC",
@@ -51899,8 +51904,8 @@
     "name": "Zoomget",
     "ats": "greenhouse",
     "board_token": "zoomget",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/zoomget"
   },
   {
     "name": "PR Volt",
@@ -51948,8 +51953,8 @@
     "name": "RadixArk",
     "ats": "greenhouse",
     "board_token": "radixark",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 20 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 20 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/radixark"
   },
   {
     "name": "Fundwell",
@@ -52578,8 +52583,8 @@
     "name": "Mitsogo",
     "ats": "recruitee",
     "board_token": "mitsogo",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 15 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 15 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/mitsogo"
   },
   {
     "name": "Quote Factory",
@@ -53327,8 +53332,8 @@
     "name": "Fleetline",
     "ats": "ashby",
     "board_token": "fleetline",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 3 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 3 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/fleetline"
   },
   {
     "name": "Klaxoon",
@@ -53453,8 +53458,8 @@
     "name": "Matrix Technologies, Inc.",
     "ats": "lever",
     "board_token": "matrix-technologies",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 5 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 5 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was lever/matrix-technologies"
   },
   {
     "name": "Reunion Marketing",
@@ -54391,8 +54396,8 @@
     "name": "Rooster",
     "ats": "recruitee",
     "board_token": "rooster",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/rooster"
   },
   {
     "name": "Greenline Apartment Management",
@@ -54447,8 +54452,8 @@
     "name": "PowerUs",
     "ats": "ashby",
     "board_token": "powerus",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/powerus"
   },
   {
     "name": "Endai",
@@ -54496,8 +54501,8 @@
     "name": "Libra",
     "ats": "ashby",
     "board_token": "libra",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 5 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 5 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/libra"
   },
   {
     "name": "Vergo",
@@ -54720,15 +54725,15 @@
     "name": "Durable",
     "ats": "greenhouse",
     "board_token": "durable",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 4 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 4 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was greenhouse/durable"
   },
   {
     "name": "Fourth",
     "ats": "recruitee",
     "board_token": "fourth",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/fourth"
   },
   {
     "name": "Moon Active",
@@ -55063,8 +55068,8 @@
     "name": "Game X Change",
     "ats": "recruitee",
     "board_token": "gamexchange",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/gamexchange"
   },
   {
     "name": "Convention Data Services",
@@ -55126,8 +55131,8 @@
     "name": "Hyperspell",
     "ats": "ashby",
     "board_token": "hyperspell",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/hyperspell"
   },
   {
     "name": "Brighterly",
@@ -55455,8 +55460,8 @@
     "name": "SNECI",
     "ats": "recruitee",
     "board_token": "sneci",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/sneci"
   },
   {
     "name": "Passes",
@@ -55602,8 +55607,8 @@
     "name": "Default",
     "ats": "recruitee",
     "board_token": "default",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 1 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 1 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was recruitee/default"
   },
   {
     "name": "CARS24",
@@ -55917,8 +55922,8 @@
     "name": "Vivid Group Holdings",
     "ats": "ashby",
     "board_token": "vivid",
-    "status": "resolved",
-    "notes": "Built In US 2026-10-06; 2 jobs at discovery."
+    "status": "unresolved",
+    "notes": "Built In US 2026-10-06; 2 jobs at discovery. HTTP 404 on every run 2026-12-02..2026-12-03; was ashby/vivid"
   },
   {
     "name": "Cycle",
@@ -57072,8 +57077,8 @@
     "name": "Alias Intelligence",
     "ats": "rippling",
     "board_token": "aliasintelligence",
-    "status": "resolved",
-    "notes": "Rippling board from the unresolved US name probe."
+    "status": "unresolved",
+    "notes": "Rippling board from the unresolved US name probe. HTTP 404 on every run 2026-12-02..2026-12-03; was rippling/aliasintelligence"
   },
   {
     "name": "Korvest Ltd",
@@ -58451,8 +58456,8 @@
     "name": "The Bright Hospitality Management",
     "ats": "rippling",
     "board_token": "the-bright-hospitality-management",
-    "status": "resolved",
-    "notes": "Rippling board from the unresolved US name probe."
+    "status": "unresolved",
+    "notes": "Rippling board from the unresolved US name probe. HTTP 404 on every run 2026-12-02..2026-12-03; was rippling/the-bright-hospitality-management"
   },
   {
     "name": "Bridges Trust",
