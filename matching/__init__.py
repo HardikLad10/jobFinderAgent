@@ -61,6 +61,8 @@ class MatchResult:
     input_tokens: int | None = None
     output_tokens: int | None = None
     alias_urls: tuple[str, ...] = ()
+    about: str = ""  # one or two sentences on what the job is (email)
+    why_fit: str = ""  # two or three sentences on where the profile matches (email)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -136,7 +138,7 @@ def match_jobs(
             posting.company,
             posting.title,
         )
-        fit, role, reasoning, usage = _score_with_retry(
+        fit, role, reasoning, about, why_fit, usage = _score_with_retry(
             api_key=key,
             model=model,
             effort=effort,
@@ -164,6 +166,8 @@ def match_jobs(
                 input_tokens=(usage or {}).get("input_tokens"),
                 output_tokens=(usage or {}).get("output_tokens"),
                 alias_urls=item.alias_urls,
+                about=about,
+                why_fit=why_fit,
             )
         )
 
@@ -180,7 +184,7 @@ def _score_with_retry(
     effort: str,
     resume: str,
     posting: Any,
-) -> tuple[str, str, str, dict[str, int] | None]:
+) -> tuple[str, str, str, str, str, dict[str, int] | None]:
     """One retry with backoff on transport/API failures; parse is fail-closed."""
     last_exc: Exception | None = None
     for attempt in range(2):
@@ -203,7 +207,7 @@ def _score_with_retry(
             )
             if attempt == 0:
                 time.sleep(RETRY_WAIT_SECONDS)
-    return "error", "", f"match call failed: {last_exc}", None
+    return "error", "", f"match call failed: {last_exc}", "", "", None
 
 
 def _call_claude(
@@ -213,12 +217,12 @@ def _call_claude(
     effort: str,
     resume: str,
     posting: Any,
-) -> tuple[str, str, str, dict[str, int] | None]:
+) -> tuple[str, str, str, str, str, dict[str, int] | None]:
     description = posting.description or ""
     user_prompt = f"""You are scoring fit between one candidate profile and one job posting.
 
 Return ONLY valid JSON with this exact shape:
-{{"fit":"strong"|"maybe"|"no","role":"new_grad"|"full_stack"|"ai_fde","reasoning":"<two or three short sentences>"}}
+{{"fit":"strong"|"maybe"|"no","role":"new_grad"|"full_stack"|"ai_fde","reasoning":"<two or three short sentences>","about":"<one or two sentences>","why_fit":"<two or three sentences>"}}
 
 Read the posting and the profile. Separate required skills from preferred skills. Do not treat an example stack as a special case.
 
@@ -239,6 +243,11 @@ role is which resume to send:
 - A new-grad AI title stays new_grad.
 
 reasoning names the profile proof and the skill result in plain sentences. It says which required skill was met and, for a maybe, which preferred skill is missing. It does not use the words leverage, robust, seamless, cutting-edge, delve, or landscape.
+
+about and why_fit are shown to the candidate in the daily email. Write them in plain sentences with the same banned words.
+- about is one or two short sentences: what the company does, and what the person in this role builds or does day to day. Use the posting's facts, not its marketing.
+- why_fit is two or three short sentences, about 60 words in all, addressed to the candidate as "you". Name the specific experience or project from the profile that matches the posting's main work, and say why that makes the candidate a good fit. For a maybe, the last sentence names the missing preferred skill.
+- For fit no, set about and why_fit to empty strings.
 
 ## Candidate profile
 {resume}
@@ -281,8 +290,9 @@ Description:
 
     text = _extract_text(body)
     fit, role, reasoning = _parse_fit_json(text)
+    about, why_fit = _parse_email_summary(text) if fit in VALID_FITS else ("", "")
     usage = _extract_usage(body)
-    return fit, role, reasoning, usage
+    return fit, role, reasoning, about, why_fit, usage
 
 
 def _extract_usage(body: dict[str, Any]) -> dict[str, int] | None:
@@ -339,3 +349,25 @@ def _parse_fit_json(text: str) -> tuple[str, str, str]:
 
     reasoning = str(data.get("reasoning", "")).strip() or text.strip()[:500]
     return fit, role, reasoning
+
+
+def _parse_email_summary(text: str) -> tuple[str, str]:
+    """Read the optional about / why_fit fields for the email.
+
+    Never changes the fit: a missing or malformed summary gives empty strings,
+    and the email falls back to reasoning.
+    """
+    match = re.search(r"\{.*\}", text, flags=re.DOTALL)
+    raw = match.group(0) if match else text
+    try:
+        data = json.loads(raw)
+    except json.JSONDecodeError:
+        return "", ""
+    if not isinstance(data, dict):
+        return "", ""
+
+    def _clean(key: str) -> str:
+        value = data.get(key)
+        return " ".join(value.split()) if isinstance(value, str) else ""
+
+    return _clean("about"), _clean("why_fit")

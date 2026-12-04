@@ -1085,3 +1085,22 @@ Added root `README.md` so a GitHub visitor gets the product in plain language (w
 
 **Why:**
 - Hardik asked for a README a GitHub visitor can use. Scope, history, and the reasons behind decisions stay in `PROJECT_BRIEF.md` and this log.
+
+## [2026-12-04] — Digest email redesigned as one short card per job
+
+**Changed:**
+- `matching/__init__.py`: the Opus fit call now also returns `about` (1–2 sentences: what the company does and what the role does day to day) and `why_fit` (2–3 sentences, about 60 words, addressed to Hardik as "you": the profile proof that matches the job; for a maybe, the last sentence names the missing preferred skill). Both are empty for `no`. `MatchResult` gains `about` and `why_fit` (default empty). `_parse_email_summary` reads them and never changes the fit: a missing or malformed summary is just empty.
+- `delivery/__init__.py`: `build_email` rewritten. Header line "N jobs today: X strong, Y maybe", then STRONG and MAYBE sections, each with a one-line meaning. Each job is a bordered card: **Company** | Title, then location and which resume to send, "What it is", "Why you fit", and an "Open the job posting" link (the plain-text part prints the full URL). With no `why_fit`, the card falls back to the full `reasoning`. Subject is unchanged.
+- `reasoning` is unchanged and still printed in the Actions log as the scoring audit trail.
+- Tests: `tests/test_delivery.py` rewritten for the card layout (6 tests); `tests/test_matching_guardrails.py` adds 3 `_parse_email_summary` tests. 50 passed.
+- `PROJECT_BRIEF.md` (Delivery step and v1 list) and `README.md` (Email step) updated to match.
+
+**Why:**
+- Hardik asked for an email he can scan: company, role, what the job is in 1–2 lines, where his profile matches and why he fits in 2–3 lines, and the URL. The old block put title, company, and location on one line and then the full scoring reasoning, which reads as an audit note, not a summary.
+
+**Decisions made:**
+- Keep location and the resume line in a small grey line under the title; Hardik did not ask for them, but they decide whether and how to apply.
+- The preview for Dec 4's four maybes used summaries written by Claude in this session from the postings and the logged reasoning. The first real Opus-written summaries arrive on the next run after this lands on `main`.
+
+**Open questions carried forward:**
+- The same role posted in two locations (First Resonance FDE, D.C. and Idaho, Dec 4) shows as two cards. Grouping them is not done.

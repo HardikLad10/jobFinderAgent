@@ -110,7 +110,7 @@ Deterministic pipeline with exactly one agentic step.
    Dependency: requires full job description body text, not just title/location. Greenhouse uses `?content=true`; Lever/Ashby include plain text on list endpoints.
 
 4. **Matching (the one agentic step).** For each new, filtered posting, one Claude Opus 5.5 call compares `config/resume_profile.md` to that posting’s **full normalized record**: title, company, location, posted date, URL, and **complete job description**. The model separates required skills from preferred skills. An or-list is one requirement. A missing required skill or a wrong level is `no`. A missing preferred skill can be `maybe` and cannot be `no`. The result names which resume to send: New Grad, Full Stack, or AI/FDE. **Do not truncate the description.**
-5. **Delivery (deterministic).** Strong/maybe matches emailed at end of run. Each job is a short block: title, company, location, which resume to send, the reasoning that cites the profile, and the link. Reasoning is not trimmed to 120 characters. No email when both counts are zero.
+5. **Delivery (deterministic).** Strong/maybe matches emailed at end of run. Strong and Maybe are separate sections, each with a one-line meaning. Each job is one short card: company and title, location and which resume to send, **What it is** (1–2 sentences on the company and the day-to-day work), **Why you fit** (2–3 sentences naming the profile proof; for a maybe, the last sentence names the missing preferred skill), and the posting link. Opus writes `about` and `why_fit` in the same fit call; if either is missing, the card falls back to the full `reasoning` (not trimmed). `reasoning` stays the scoring audit trail in the Actions log. No email when both counts are zero.
 6. **Scheduling (deterministic, infrastructure).** Runhooks calls each workflow's `workflow_dispatch` at **5:00 AM America/Chicago**. No workflow has a GitHub `schedule` trigger, because GitHub's cron fired 7–13 hours late or not at all (Nov–Dec 2026). Each workflow has its own concurrency group with `cancel-in-progress: false`, so a second start waits and never runs alongside the first. The Illinois CSOD and Research Park reminders are separate workflows with the same start time.
 
 ### Daily workflow artifacts (locked)
@@ -178,7 +178,7 @@ Roughly 1,500 input tokens plus thinking/output tokens per job. The 2026-08-06 O
 - Company config list (Midwest geography above; Greenhouse/Lever/Ashby/Breezy only; prefer ~10–999 emp)
 - Ingestion from each resolved company's ATS API
 - Deterministic filtering (title, location, sponsorship, freshness N=3) + seen dedupe by URL and by 30-day seat identity
-- One Claude Opus 5.5 call per new filtered posting for fit, resume choice, and reasoning (**full description**, no prompt truncation)
+- One Claude Opus 5.5 call per new filtered posting for fit, resume choice, reasoning, and the email summary (`about`, `why_fit`) (**full description**, no prompt truncation)
 - Email of strong/maybe results that names the resume to send and cites the profile (the day’s product artifact; not stored in git)
 - Runhooks → `workflow_dispatch` at 5:00 AM Chicago, fully unattended; merge-and-retry commit-back of `seen_jobs.json` / `quarantine.json` only
 - Separate Illinois CSOD within-1-day reminder workflow

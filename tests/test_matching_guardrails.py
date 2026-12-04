@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from matching import _parse_fit_json
+from matching import _parse_email_summary, _parse_fit_json
 from matching.quarantine import (
     QUARANTINE_AFTER,
     load_quarantine,
@@ -48,6 +48,26 @@ class ParseFitJsonTest(unittest.TestCase):
     def test_unknown_fit_is_invalid(self) -> None:
         result = _parse_fit_json('{"fit":"superb","reasoning":"x"}')
         self.assertEqual(result[0], "invalid")
+
+
+class ParseEmailSummaryTest(unittest.TestCase):
+    def test_reads_about_and_why_fit(self) -> None:
+        about, why_fit = _parse_email_summary(
+            '{"fit":"maybe","role":"ai_fde","reasoning":"r",'
+            '"about":"Builds  client tools.","why_fit":"You built a RAG chatbot."}'
+        )
+        self.assertEqual(about, "Builds client tools.")
+        self.assertEqual(why_fit, "You built a RAG chatbot.")
+
+    def test_missing_summary_is_empty_and_fit_still_valid(self) -> None:
+        text = '{"fit":"strong","role":"full_stack","reasoning":"Python met."}'
+        self.assertEqual(_parse_email_summary(text), ("", ""))
+        self.assertEqual(_parse_fit_json(text)[0], "strong")
+
+    def test_non_string_summary_is_empty(self) -> None:
+        self.assertEqual(
+            _parse_email_summary('{"about":null,"why_fit":["x"]}'), ("", "")
+        )
 
 
 class QuarantineAcceptanceTest(unittest.TestCase):

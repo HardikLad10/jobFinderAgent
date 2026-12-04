@@ -24,7 +24,7 @@ job boards ──► ingest ──► filter (rules) ──► match (Claude) �
    - The posting must be from the last 3 days.
    - The job must not have been judged on an earlier day.
 3. **Match.** Claude scores each remaining job `strong`, `maybe`, or `no` against [`config/resume_profile.md`](config/resume_profile.md). It also says which version of the resume to send.
-4. **Email.** Strong and maybe matches are sent in one email through [Resend](https://resend.com). If nothing matches, no email is sent.
+4. **Email.** Strong and maybe matches are sent in one email through [Resend](https://resend.com), in separate Strong and Maybe sections. Each job is a short card: company and title, location and which resume to send, one or two lines on what the job is, two or three lines on why the profile fits, and the link. If nothing matches, no email is sent.
 
 A GitHub Actions workflow runs this every morning at 5:00 AM Central. After the run, it commits the list of jobs it has already judged back to the repo, so the same job isn't scored twice.
 
