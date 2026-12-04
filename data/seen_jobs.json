@@ -182,6 +182,7 @@
     "https://job-boards.eu.greenhouse.io/imc/jobs/4976923101",
     "https://job-boards.eu.greenhouse.io/imc/jobs/5039502101",
     "https://job-boards.eu.greenhouse.io/tensorops/jobs/5019275101",
+    "https://job-boards.eu.greenhouse.io/whitetech/jobs/5058438101",
     "https://job-boards.greenhouse.io/66degrees/jobs/6179119004",
     "https://job-boards.greenhouse.io/66degrees/jobs/6192815004",
     "https://job-boards.greenhouse.io/66degrees/jobs/6206846004",
@@ -417,6 +418,7 @@
     "https://job-boards.greenhouse.io/radiclehealth/jobs/5271506007",
     "https://job-boards.greenhouse.io/radiclehealth/jobs/5271512007",
     "https://job-boards.greenhouse.io/rebuildmanufacturing/jobs/4744792005",
+    "https://job-boards.greenhouse.io/rebuildmanufacturing/jobs/4760353005",
     "https://job-boards.greenhouse.io/redcellpartners/jobs/5280394007",
     "https://job-boards.greenhouse.io/reddit/jobs/8139781",
     "https://job-boards.greenhouse.io/reddit/jobs/8147559",
@@ -714,6 +716,7 @@
     "https://job-boards.greenhouse.io/trace3/jobs/8304310",
     "https://job-boards.greenhouse.io/trace3/jobs/8304333",
     "https://job-boards.greenhouse.io/trace3/jobs/8439954",
+    "https://job-boards.greenhouse.io/trace3/jobs/8439954?gh_jid=8439954",
     "https://job-boards.greenhouse.io/trase/jobs/5280393007",
     "https://job-boards.greenhouse.io/tribalscale/jobs/4721970006",
     "https://job-boards.greenhouse.io/tribalscale/jobs/4722054006",
@@ -757,6 +760,7 @@
     "https://job-boards.greenhouse.io/vercel/jobs/6242246004",
     "https://job-boards.greenhouse.io/vercel/jobs/6264524004",
     "https://job-boards.greenhouse.io/vercel/jobs/6273062004",
+    "https://job-boards.greenhouse.io/verisign/jobs/8207576003",
     "https://job-boards.greenhouse.io/verkada/jobs/5280545007",
     "https://job-boards.greenhouse.io/verkada/jobs/5283655007",
     "https://job-boards.greenhouse.io/verkada/jobs/5296748007",
@@ -852,6 +856,7 @@
     "https://jobs.ashbyhq.com/DatologyAI/197d3889-8ef6-4cba-bb4e-42a58c3952fa",
     "https://jobs.ashbyhq.com/DatologyAI/5147e721-49ce-489b-aea2-de442d3d28c2",
     "https://jobs.ashbyhq.com/DatologyAI/c02a6dd7-8825-4fb3-8493-d7d1b286ed69",
+    "https://jobs.ashbyhq.com/DatologyAI/c64f9ea8-0943-476d-aabd-7998d1bd76ae",
     "https://jobs.ashbyhq.com/Deepgram/3c9a9729-7ff1-49e3-a388-f108745e4b41",
     "https://jobs.ashbyhq.com/ElevenLabs/0547cf3a-856f-4db2-8307-73db634c4096",
     "https://jobs.ashbyhq.com/ElevenLabs/108c99e6-ba2b-44a0-b830-7d535e14a152",
@@ -860,7 +865,9 @@
     "https://jobs.ashbyhq.com/Higharc/c6bbc8f9-ce1b-437a-bf1a-b798159aa458",
     "https://jobs.ashbyhq.com/Lambda/08addfcf-1466-4bea-a72e-07fb5b29fb97",
     "https://jobs.ashbyhq.com/Overjet/d863f326-49c9-41fb-84bb-bb1ddb72ef12",
+    "https://jobs.ashbyhq.com/Pelico/cbf163e3-42c4-4ded-aa1a-f4559e78bbbc",
     "https://jobs.ashbyhq.com/PlantingSpace/ee49f642-c430-4071-aac5-fcc62654ccf8",
+    "https://jobs.ashbyhq.com/Schemata/f3dc619b-c4b0-4f9a-9eed-54ed59876c47",
     "https://jobs.ashbyhq.com/Swoop/cd41799b-6e00-441d-92d9-7acef8b8efee",
     "https://jobs.ashbyhq.com/TonicAI/e632d472-fbd2-475a-9878-536c0eacb5e9",
     "https://jobs.ashbyhq.com/adaptivesecurity/f68039ab-5904-41e0-b8e4-605ec642bfd3",
@@ -944,6 +951,7 @@
     "https://jobs.ashbyhq.com/braintrust/2a6c4ee9-063f-45d4-83ba-faf64b1f1a60",
     "https://jobs.ashbyhq.com/braintrust/525eda64-5ca0-46c5-bac2-ef8056d3f10c",
     "https://jobs.ashbyhq.com/brettonai/191496c7-6aa7-4d11-897d-7681aec0e6b9",
+    "https://jobs.ashbyhq.com/capitalize/f195a36a-0366-4bc9-bf73-2e27e092364d",
     "https://jobs.ashbyhq.com/cartesia/5153bede-5f1c-4db3-98c7-45d18bb68a84",
     "https://jobs.ashbyhq.com/chaidiscovery/9be875bd-46f0-4653-9851-88e2ce49eb64",
     "https://jobs.ashbyhq.com/chaidiscovery/ad8dd3de-8139-4385-8c5a-566a359e9be0",
@@ -1079,13 +1087,17 @@
     "https://jobs.ashbyhq.com/etched/37798f2c-d2d8-4911-bd5a-41b0f6f7c238",
     "https://jobs.ashbyhq.com/expensify/096ff7eb-2a55-4867-b0d1-b9c4743dc576",
     "https://jobs.ashbyhq.com/factory/7ae9da73-0ee6-4529-809d-4544ad33febe",
+    "https://jobs.ashbyhq.com/fieldguide/a6d776ef-a66f-47b8-bcaf-ecdee5cf8651",
     "https://jobs.ashbyhq.com/finni-health/0718d2d7-b3f6-4057-a053-459962ddf523",
+    "https://jobs.ashbyhq.com/first-resonance/15e73d9b-4207-4f40-84b5-f983f0c2ac4c",
+    "https://jobs.ashbyhq.com/first-resonance/59fab821-a048-440a-a1ea-33df0a599ae2",
     "https://jobs.ashbyhq.com/first-resonance/fdb3fcb7-2575-4fb2-b5d8-945a7aeab427",
     "https://jobs.ashbyhq.com/flaglerhealth/5ff01047-f43d-48e3-8ef5-65020e096399",
     "https://jobs.ashbyhq.com/fluidstack/559542ae-2c39-450b-af41-cb87c97796c1",
     "https://jobs.ashbyhq.com/foley/91ed4c27-47fe-44e1-a501-78de7bcdfdae",
     "https://jobs.ashbyhq.com/formal/1249d7c4-0284-43a8-b78a-4f2bc7ce561b",
     "https://jobs.ashbyhq.com/formal/ab3d728f-506f-4858-8c1b-bc684c542755",
+    "https://jobs.ashbyhq.com/formenergy/25722c63-9037-4883-af24-dc8a84919cfa",
     "https://jobs.ashbyhq.com/gamechanger/4b9837dc-85c5-4b16-a07d-bd8c6f8be246",
     "https://jobs.ashbyhq.com/garage/17815e07-5b55-4efd-9aa8-1d33d6ec010f",
     "https://jobs.ashbyhq.com/garage/5119e260-d0e4-4ad1-b264-1951f7dcc3f8",
@@ -1190,6 +1202,7 @@
     "https://jobs.ashbyhq.com/normalcomputing/ca0beabb-b825-4285-a292-3b8d0db44338",
     "https://jobs.ashbyhq.com/notion/06c2599d-4dd5-4f97-843f-7194b546f042",
     "https://jobs.ashbyhq.com/notion/0fb1f7e2-ffe4-433c-a27d-62fa7f1d880f",
+    "https://jobs.ashbyhq.com/notion/17338911-9313-4146-90f5-abd9fa5a17b0",
     "https://jobs.ashbyhq.com/notion/27090d0f-07d3-419b-adaa-837b5e22f947",
     "https://jobs.ashbyhq.com/notion/2b587e66-deac-421a-a824-9415ba78b5a7",
     "https://jobs.ashbyhq.com/notion/43ffba97-b64a-4c6a-ac13-c803253c9413",
@@ -1273,6 +1286,7 @@
     "https://jobs.ashbyhq.com/plain/8952a4fb-6c96-4a68-9b4c-b2fb1f6329f4",
     "https://jobs.ashbyhq.com/planted/02da7869-3abb-4cfb-8891-79620c6709a1",
     "https://jobs.ashbyhq.com/pliant/b281fc8b-599a-4082-a48e-59084b3697c9",
+    "https://jobs.ashbyhq.com/podium-automation/6dc6b245-29ff-4ba5-97b9-c7c535426aa8",
     "https://jobs.ashbyhq.com/pointfive/7b694de3-94b3-4c7b-9b6b-b0b4a10ad80a",
     "https://jobs.ashbyhq.com/posh-ai/36513046-f146-4dc3-afe5-648a8a3db880",
     "https://jobs.ashbyhq.com/primordial-soup/eb39ce17-1b47-453a-85e6-1b5f6193a2fb",
@@ -1384,7 +1398,9 @@
     "https://jobs.ashbyhq.com/tensorwave/39091eeb-13fc-46a7-b7e5-0d4584ac53ab",
     "https://jobs.ashbyhq.com/thought-machine/971d2ef1-63f8-4c80-86bb-594f4a1110d3",
     "https://jobs.ashbyhq.com/thumbtack/3efb1a7b-cfaf-475a-86a9-abff37581b4b",
+    "https://jobs.ashbyhq.com/thumbtack/a642325b-bda0-4279-b285-455168f19e70",
     "https://jobs.ashbyhq.com/thumbtack/eceb74c3-a09c-4d08-b8fe-303b28b85ceb",
+    "https://jobs.ashbyhq.com/thumbtack/f8e13e37-c559-49e1-9b52-5871ce5cf2ae",
     "https://jobs.ashbyhq.com/thumbtack/fc9f96bc-bd4e-4883-95a8-91d25833fa35",
     "https://jobs.ashbyhq.com/tin-can/f72ddcbc-f2ba-431b-81c1-a1e7f4a9f13e",
     "https://jobs.ashbyhq.com/tonicai/72dcd5fc-c6d5-4d2f-a2ba-6175aec66b51",
@@ -1466,6 +1482,7 @@
     "https://jobs.lever.co/rhombus-systems/59e7a5f3-b457-491d-af08-b629ad35e380",
     "https://jobs.lever.co/shieldai/79c3b65f-ce0c-4868-bedf-4ddcc4cfe583",
     "https://jobs.lever.co/shieldai/db8fc063-8856-4404-991c-f287712de949",
+    "https://jobs.lever.co/sonatype/304ed253-5aa5-446d-b644-491cf80d28eb",
     "https://jobs.lever.co/steerbridge/a74f449f-bb72-40d6-a4e7-4a0824723746",
     "https://jobs.lever.co/supermove/cdd69f6d-770d-4900-a39c-412e975067f0",
     "https://jobs.lever.co/tutorintelligence/d095e01f-802b-43f0-9939-d97161084f23",
@@ -1540,9 +1557,11 @@
     "https://jobs.smartrecruiters.com/psicro/744000156736980",
     "https://jobs.smartrecruiters.com/psicro/744000156737106",
     "https://jobs.smartrecruiters.com/psicro/744000157400740",
+    "https://jobs.smartrecruiters.com/reweinternationaldienstleistungsgesellschaftmbh/744000165199829",
     "https://jobs.smartrecruiters.com/softwaremind/744000161142242",
     "https://jobs.smartrecruiters.com/softwaremind/744000161162709",
     "https://jobs.smartrecruiters.com/softwaremind/744000161502569",
+    "https://jobs.smartrecruiters.com/softwaremind/744000165106160",
     "https://jobs.smartrecruiters.com/solflare/744000159593655",
     "https://jobs.smartrecruiters.com/solflare/744000159594759",
     "https://jobs.smartrecruiters.com/solflare/744000159594954",
@@ -1564,6 +1583,9 @@
     "https://jobs.smartrecruiters.com/wabtec/3743990016925676",
     "https://jobs.smartrecruiters.com/wabtec/3743990016935286",
     "https://jobs.smartrecruiters.com/wabtec/3743990017195676",
+    "https://jobs.smartrecruiters.com/wabtec/3743990017227106",
+    "https://jobs.smartrecruiters.com/wabtec/3743990017227146",
+    "https://jobs.smartrecruiters.com/wabtec/3743990017227195",
     "https://jobs.smartrecruiters.com/westerndigital/744000160973301",
     "https://jobs.smartrecruiters.com/westerndigital/744000160975819",
     "https://jobs.smartrecruiters.com/westerndigital/744000162353069",
@@ -1676,6 +1698,7 @@
     "https://www.coinbase.com/careers/positions/8241522?gh_jid=8241522",
     "https://www.coinbase.com/careers/positions/8278991?gh_jid=8278991",
     "https://www.coinbase.com/careers/positions/8304038?gh_jid=8304038",
+    "https://www.coinbase.com/careers/positions/8431792?gh_jid=8431792",
     "https://www.collibra.com/us/en/company/careers/job-listing/?gh_jid=8396687",
     "https://www.conviva.ai/careers/job/8036615003?gh_jid=8036615003",
     "https://www.dotmatics.com/jobs/apply?gh_jid=4742861005",
@@ -1747,5 +1770,91 @@
     "https://xenithsolutions.applytojob.com/apply/LKvmdtTGwA/Full-Stack-Developer",
     "https://zinier.breezy.hr/p/d47cf3b7dd32-software-development-engineer-customer-experience-l1",
     "https://zwift.com/careers?gh_jid=8929390002"
+  ],
+  "identities": [
+    {
+      "identity": "capitalize|applied ai engineer - voice|new york office",
+      "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "coinbase|software engineer|remote - usa",
+      "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "datologyai|software engineer, machine learning|san mateo hq",
+      "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "fieldguide|software engineer, quality & automation|san francisco, ca or remote (usa)",
+      "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "first resonance|forward deployed engineer (d.c. / east coast)|washington d.c. / east coast area",
+      "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "first resonance|forward deployed engineer (idaho)|idaho falls",
+      "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "form energy|software engineer ii, test platforms|berkeley, ca",
+      "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "notion|software engineer, trust & safety|san francisco, california",
+      "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "pelico|fullstack software engineer, adk|usa | boston",
+      "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "podium automation|software engineer intern (summer 2027)|new york city",
+      "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "re:build|forward deployed software engineer - manufacturing systems|rock hill, sc",
+      "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "rewe international dienstleistungsgesellschaft m.b.h|software developer / devops engineer (m/w/d)|wien, wien, austria",
+      "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "schemata|full stack engineer, product|san francisco",
+      "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "software mind|[8bp] engineering software developer (vb6 / .net)|remote, san jos\u00e9, san jos\u00e9 province, costa rica",
+      "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "sonatype|software engineer intern - 2027 summer|atlanta, ga - hybrid",
+      "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "thumbtack|full-stack engineer, ai platform|remote, ontario",
+      "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "thumbtack|full-stack engineer, ai platform|remote, united states",
+      "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "trace3|full stack developer|colorado springs, co",
+      "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "verisign|software engineer - c/c++/rust|reston,virginia,united states",
+      "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "wabtec corporation|embedded software engineer|germantown, md, united states",
+      "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "whitetech|(fde)/ ai solutions engineer|remote",
+      "seen_at": "2026-12-04"
+    }
   ]
 }
