@@ -801,6 +801,7 @@
     "https://jobs.ashbyhq.com/Clera/2a284b73-08ae-4378-a717-646a74c6240f",
     "https://jobs.ashbyhq.com/Clera/2c6c8b86-2068-4ff1-95e0-3c0025cbb17b",
     "https://jobs.ashbyhq.com/Clera/2f86e8ee-1e44-40b4-bf47-a0db71a2d246",
+    "https://jobs.ashbyhq.com/Clera/2f91a575-9dd1-4307-9f49-82ee649587b8",
     "https://jobs.ashbyhq.com/Clera/30ae618c-42b8-43a4-b363-b9c232793264",
     "https://jobs.ashbyhq.com/Clera/321b13c0-4622-4ca3-ba2d-0d696d0f13fc",
     "https://jobs.ashbyhq.com/Clera/33542d09-27af-4dd6-b8b2-8cdd93964ab0",
@@ -810,6 +811,7 @@
     "https://jobs.ashbyhq.com/Clera/37ee14c8-272b-4f9e-9958-981429d7aef2",
     "https://jobs.ashbyhq.com/Clera/41abd2dc-cca2-4369-8e13-44f40c0cb9ac",
     "https://jobs.ashbyhq.com/Clera/42992916-9ca1-48ca-9378-f4a13ea3733d",
+    "https://jobs.ashbyhq.com/Clera/450adff0-f3d1-49dd-9c12-dfa993eece76",
     "https://jobs.ashbyhq.com/Clera/48bdb45d-0901-483e-ba74-f50e0edeeb33",
     "https://jobs.ashbyhq.com/Clera/4b6d74bd-7c35-44da-bb46-b18c6104e755",
     "https://jobs.ashbyhq.com/Clera/5046284d-39c1-4e2e-b58c-481a25ff09e8",
@@ -818,6 +820,7 @@
     "https://jobs.ashbyhq.com/Clera/5a972000-6f75-4e8b-9513-3e13aac3c83a",
     "https://jobs.ashbyhq.com/Clera/5fdb38a1-7f61-4afb-80ed-481afc7938f4",
     "https://jobs.ashbyhq.com/Clera/60a97037-c0af-46d2-a89d-5cf45e36d861",
+    "https://jobs.ashbyhq.com/Clera/628128f9-863e-4d98-bda5-fe737bb580bf",
     "https://jobs.ashbyhq.com/Clera/65880e46-4822-449b-87e6-3ca8f93d5784",
     "https://jobs.ashbyhq.com/Clera/6b643d0f-3ab6-4e6f-a382-eab9d166aeea",
     "https://jobs.ashbyhq.com/Clera/72b1f0a2-6e8f-4f55-ac4f-f08edbeac9c5",
@@ -858,6 +861,7 @@
     "https://jobs.ashbyhq.com/Clera/eb3c7369-7c47-4654-a151-8434430f0f38",
     "https://jobs.ashbyhq.com/Clera/eb51611e-0e9c-4a9e-b249-13c0995ebfff",
     "https://jobs.ashbyhq.com/Clera/ec9a9c56-3876-49df-b0c9-f8afac490c98",
+    "https://jobs.ashbyhq.com/Clera/fd535fd3-735c-4339-ad65-864c15229d67",
     "https://jobs.ashbyhq.com/Clera/ff86c115-30f4-46d1-b3ff-06f3154acabe",
     "https://jobs.ashbyhq.com/Commure/3380135f-ab20-44a4-b73f-8378ed40e1be",
     "https://jobs.ashbyhq.com/Commure/3e3934a8-ef1e-47bc-84a9-9807b01bc666",
@@ -1830,6 +1834,22 @@
     {
       "identity": "clearedge|software engineer i|annapolis junction, md",
       "seen_at": "2026-12-05"
+    },
+    {
+      "identity": "clera|founding ai/ml engineer|san jose",
+      "seen_at": "2026-12-06"
+    },
+    {
+      "identity": "clera|founding forward deployed engineer|new york",
+      "seen_at": "2026-12-06"
+    },
+    {
+      "identity": "clera|founding software engineer|san francisco",
+      "seen_at": "2026-12-06"
+    },
+    {
+      "identity": "clera|software engineer, video pipeline|san francisco",
+      "seen_at": "2026-12-06"
     },
     {
       "identity": "coinbase|software engineer|remote - usa",
