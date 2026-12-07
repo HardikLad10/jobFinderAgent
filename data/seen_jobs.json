@@ -809,6 +809,7 @@
     "https://jobs.ashbyhq.com/Clera/34635236-d423-496d-ae05-634735252cc0",
     "https://jobs.ashbyhq.com/Clera/354ff845-b7e2-402b-a340-b74bda575400",
     "https://jobs.ashbyhq.com/Clera/37ee14c8-272b-4f9e-9958-981429d7aef2",
+    "https://jobs.ashbyhq.com/Clera/3e1e89fe-8660-44be-a550-68a89aa90fc6",
     "https://jobs.ashbyhq.com/Clera/41abd2dc-cca2-4369-8e13-44f40c0cb9ac",
     "https://jobs.ashbyhq.com/Clera/42992916-9ca1-48ca-9378-f4a13ea3733d",
     "https://jobs.ashbyhq.com/Clera/450adff0-f3d1-49dd-9c12-dfa993eece76",
@@ -839,6 +840,7 @@
     "https://jobs.ashbyhq.com/Clera/9bbe0676-9bfe-4891-93cb-b62b2c963477",
     "https://jobs.ashbyhq.com/Clera/9cd9a5bd-32f3-47f3-8b17-fa3ca43040a7",
     "https://jobs.ashbyhq.com/Clera/9e35059b-c732-44a8-9da3-dedb1d4ba15f",
+    "https://jobs.ashbyhq.com/Clera/a6fd914a-1924-4c36-9f3c-8ec855027674",
     "https://jobs.ashbyhq.com/Clera/a85e66e9-d00e-48b5-8d14-5968111bc748",
     "https://jobs.ashbyhq.com/Clera/a8a8723a-d74d-43fa-9260-db44efdc3350",
     "https://jobs.ashbyhq.com/Clera/aa60c0b7-2562-4685-a113-984c327e9d17",
@@ -856,6 +858,7 @@
     "https://jobs.ashbyhq.com/Clera/cd456e6a-41d9-48c6-bcf7-f4605937defa",
     "https://jobs.ashbyhq.com/Clera/d85752f4-94d1-43af-acfa-562bd201cd77",
     "https://jobs.ashbyhq.com/Clera/e6d1175f-f837-4492-a6c0-495d7298b680",
+    "https://jobs.ashbyhq.com/Clera/e6e2e446-e064-48ac-b3f7-90c3fba75af4",
     "https://jobs.ashbyhq.com/Clera/ea1cea08-7efc-41b8-9e96-b2c029c53617",
     "https://jobs.ashbyhq.com/Clera/ead70504-5034-4724-81e8-dd66f85ade4b",
     "https://jobs.ashbyhq.com/Clera/eb3c7369-7c47-4654-a151-8434430f0f38",
@@ -1523,6 +1526,7 @@
     "https://jobs.lever.co/woven-by-toyota/f987c66a-b9bd-4dc4-88d6-f8c8d4192b9f",
     "https://jobs.smartrecruiters.com/afficiency/744000164845165",
     "https://jobs.smartrecruiters.com/aristanetworks/744000164398888",
+    "https://jobs.smartrecruiters.com/aristanetworks/744000165544369",
     "https://jobs.smartrecruiters.com/believe/744000160306389",
     "https://jobs.smartrecruiters.com/brycetech/744000154508300",
     "https://jobs.smartrecruiters.com/chabeztech/744000156015483",
@@ -1541,6 +1545,7 @@
     "https://jobs.smartrecruiters.com/eurofins/744000158826904",
     "https://jobs.smartrecruiters.com/eurofins/744000159715229",
     "https://jobs.smartrecruiters.com/eurofins/744000163468691",
+    "https://jobs.smartrecruiters.com/gcore/744000165744329",
     "https://jobs.smartrecruiters.com/integrateddermatology/744000156086384",
     "https://jobs.smartrecruiters.com/intuitive/744000154483468",
     "https://jobs.smartrecruiters.com/intuitive/744000155363501",
@@ -1820,6 +1825,10 @@
       "seen_at": "2026-12-05"
     },
     {
+      "identity": "arista networks|software engineer - network systems|santa clara, ca, united states",
+      "seen_at": "2026-12-07"
+    },
+    {
       "identity": "capitalize|applied ai engineer - voice|new york office",
       "seen_at": "2026-12-04"
     },
@@ -1836,8 +1845,16 @@
       "seen_at": "2026-12-05"
     },
     {
+      "identity": "clera|forward deployed engineer|new york",
+      "seen_at": "2026-12-07"
+    },
+    {
       "identity": "clera|founding ai/ml engineer|san jose",
       "seen_at": "2026-12-06"
+    },
+    {
+      "identity": "clera|founding backend engineer|new york",
+      "seen_at": "2026-12-07"
     },
     {
       "identity": "clera|founding forward deployed engineer|new york",
@@ -1846,6 +1863,10 @@
     {
       "identity": "clera|founding software engineer|san francisco",
       "seen_at": "2026-12-06"
+    },
+    {
+      "identity": "clera|product engineer (software engineer)|san francisco",
+      "seen_at": "2026-12-07"
     },
     {
       "identity": "clera|software engineer, video pipeline|san francisco",
@@ -1874,6 +1895,10 @@
     {
       "identity": "form energy|software engineer ii, test platforms|berkeley, ca",
       "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "gcore|software engineer (networking and ddos protection)|remote, cyprus, , georgia",
+      "seen_at": "2026-12-07"
     },
     {
       "identity": "independent software, inc|software engineer, level 3|annapolis junction, md, united states",
