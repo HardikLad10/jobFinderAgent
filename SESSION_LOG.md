@@ -1104,3 +1104,21 @@ Added root `README.md` so a GitHub visitor gets the product in plain language (w
 
 **Open questions carried forward:**
 - The same role posted in two locations (First Resonance FDE, D.C. and Idaho, Dec 4) shows as two cards. Grouping them is not done.
+
+## [2026-12-08] — applytojob.com added to the ATS probe
+
+**Changed:**
+- `scripts/discover_ats.py`: new `try_applytojob(token)` probe, run right after `try_jazzhr` in `PROBES`. It GETs `https://{token}.applytojob.com/apply` and counts unique `/apply/{id}/` job links. A 404, or an unknown subdomain (which answers 302 to jazzhr.com/job-seekers with no job links), is a miss. Hits are written with `"ats": "applytojob"`. The unresolved note now lists applytojob.com.
+- `ingestion/applytojob.py` (new) registered as `FETCHERS["applytojob"]`: reads the careers-page list (title, list-row location), and for software-looking titles reads the job page JSON-LD for title, location, `datePosted`, and description, the same way the Jobvite client does.
+- `tests/test_applytojob.py` (new, 8 tests): client parsing, detail-fetch failure, redirect page is a miss, runner registration, probe hit/miss/404, and probe order. Full suite: 58 passed.
+- `PROJECT_BRIEF.md` (status line, Ingest live row) and `README.md` (Ingest step) updated to match.
+
+**Why:**
+- Hardik asked for applytojob.com in the ATS probe. applytojob.com is JazzHR's hosted careers site. The existing JazzHR probe already reads the same companies through the XML feed: all 28 applytojob subdomains in `data/seen_jobs.json` equal a `jazzhr` board token. So the new probe is a fallback for companies whose feed is missing or empty, not a replacement. A company with a working feed stays on `jazzhr`, which has no list-page scraping to break.
+
+**Decisions made:**
+- Separate `ats` value `applytojob` rather than reusing `jazzhr`, because a feed-less board cannot be read by the feed client.
+- The careers-page HTML was checked live on one board (LawPro.ai) through a web reader; the raw markup (the `fa-map-marker` location row, the JSON-LD block) is from JazzHR's known page layout and the existing `datePosted` read in `ingestion/jazzhr.py`, not from a raw-HTML fetch. The cloud container and device VM cannot reach applytojob.com.
+
+**Open questions carried forward:**
+- The probe has not been run. Next step: `python3 scripts/discover_ats.py --ats applytojob` over the JazzHR-unresolved names (`config/companies.discovered.jazzhr.json`, 35,120 unresolved), from a machine that can reach applytojob.com, then spot-check hits before adding them to `config/companies.json`.

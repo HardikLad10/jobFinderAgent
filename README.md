@@ -16,7 +16,7 @@ This agent does that checking. It reads the company job boards directly, so it s
 job boards ──► ingest ──► filter (rules) ──► match (Claude) ──► email
 ```
 
-1. **Ingest.** It fetches postings from the public job-board feeds of about 8,600 companies on Greenhouse, Lever, Ashby, BreezyHR, SmartRecruiters, Workable, Recruitee, Rippling, JazzHR, and Jobvite.
+1. **Ingest.** It fetches postings from the public job-board feeds of about 8,600 companies on Greenhouse, Lever, Ashby, BreezyHR, SmartRecruiters, Workable, Recruitee, Rippling, JazzHR (its XML feed, or its applytojob.com careers page when the feed is missing), and Jobvite.
 2. **Filter.** These are plain rules, with no AI:
    - The title must be a SWE, FDE, or AI Engineer role.
    - The job must be in a US location or US-remote.

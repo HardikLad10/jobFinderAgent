@@ -11,6 +11,7 @@ import logging
 from pathlib import Path
 from typing import Any, Callable
 
+from .applytojob import fetch_applytojob_jobs
 from .ashby import fetch_ashby_jobs
 from .breezy import fetch_breezy_jobs
 from .errors import IngestionError
@@ -40,6 +41,7 @@ FETCHERS: dict[str, FetchFn] = {
     "recruitee": fetch_recruitee_jobs,
     "rippling": fetch_rippling_jobs,
     "jazzhr": fetch_jazzhr_jobs,
+    "applytojob": fetch_applytojob_jobs,
     "jobvite": fetch_jobvite_jobs,
 }
 

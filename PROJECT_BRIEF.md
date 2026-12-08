@@ -1,6 +1,6 @@
 # Job Search Agent — Project Brief
 
-**Status:** Core pipeline + daily Actions live. Coverage is US-wide: about 8,600 resolved boards on ten public ATS systems (as of 2026-12-03). Runhooks starts the daily run at 5:00 AM Chicago. Day-to-day progress in `SESSION_LOG.md`.
+**Status:** Core pipeline + daily Actions live. Coverage is US-wide: about 8,600 resolved boards on ten public ATS systems (as of 2026-12-03; applytojob.com, JazzHR's careers page, was added to the probe on 2026-12-08 as a JazzHR fallback). Runhooks starts the daily run at 5:00 AM Chicago. Day-to-day progress in `SESSION_LOG.md`.
 **Type:** Warm-up build. Smaller and faster than the main portfolio project (OTC/FMCG agentic project, scoped separately). Purpose here is reps with the stack and real engineering judgment, not scale.
 
 This file is the stable reference. It should rarely change. Day-to-day progress, decisions made while building, and things that changed from this plan belong in `SESSION_LOG.md`, not here. Visitors landing on the GitHub repo should start at `README.md` (plain-language overview); this brief is the design spec.
@@ -58,7 +58,7 @@ An agent means the fetching, filtering, and deduping are automated and unattende
 
 | Tier | ATS | Notes |
 |---|---|---|
-| **Ingest live** | Greenhouse, Lever, Ashby, BreezyHR, SmartRecruiters, Workable, Recruitee, Rippling, JazzHR, Jobvite | Public JSON, except JazzHR (public XML feed) and Jobvite (public HTML list plus the job page). Breezy and SmartRecruiters need a per-job detail fetch for descriptions, and JazzHR needs one for `datePosted`. A board that returns HTTP 404 on every run is marked `unresolved` and keeps its `ats`/`board_token` (`scripts/mark_dead_boards.py`). |
+| **Ingest live** | Greenhouse, Lever, Ashby, BreezyHR, SmartRecruiters, Workable, Recruitee, Rippling, JazzHR, applytojob.com, Jobvite | Public JSON, except JazzHR (public XML feed), applytojob.com (JazzHR's hosted careers page: public HTML list plus the job page, used only when a company's JazzHR feed is missing or empty), and Jobvite (public HTML list plus the job page). Breezy and SmartRecruiters need a per-job detail fetch for descriptions, and JazzHR needs one for `datePosted`. A board that returns HTTP 404 on every run is marked `unresolved` and keeps its `ats`/`board_token` (`scripts/mark_dead_boards.py`). |
 | **Out of v1/v2** | Workday | Canned — tenant-specific POST boards, not a clean public GET feed. Do not build the client now. |
 | **Defer** | Comeet, Paylocity, Oracle Cloud | No clean no-auth board feed for this agent |
 | **Separate product** | Illinois CSOD (`illinois.csod.com`) | Reminder-only workflow; not part of fit-matching |

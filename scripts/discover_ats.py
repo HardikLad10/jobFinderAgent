@@ -2,7 +2,8 @@
 """ATS board discovery for Midwest seed list.
 
 Probes Greenhouse / Lever / Ashby / BreezyHR / SmartRecruiters / Workable /
-Recruitee / Rippling / JazzHR / Jobvite public endpoints with slug candidates.
+Recruitee / Rippling / JazzHR / applytojob.com (JazzHR careers page) / Jobvite
+public endpoints with slug candidates.
 Prefers longer/specific tokens; short first-word guesses are only used when
 listed in ALIASES (avoids capital/village/echo false positives).
 
@@ -343,6 +344,32 @@ def try_jazzhr(token: str) -> tuple[bool, int, str | None]:
     return True, len(jobs), sample or None
 
 
+def try_applytojob(token: str) -> tuple[bool, int, str | None]:
+    # JazzHR careers page. Runs after try_jazzhr, so it only resolves a board
+    # whose XML feed is missing or empty. An unknown subdomain answers 302 to
+    # jazzhr.com/job-seekers, which has no /apply/{id}/ links, so it is a miss.
+    status, body = _retry_text(f"https://{token}.applytojob.com/apply")
+    if status != 200 or not body:
+        return False, 0, None
+    host = rf"(?:https?://{re.escape(token)}\.applytojob\.com)?"
+    pattern = re.compile(
+        rf'<a\b[^>]*href="{host}/apply/([A-Za-z0-9]{{6,}})/[^"]*"[^>]*>(.*?)</a>',
+        re.S | re.I,
+    )
+    seen: list[str] = []
+    sample: str | None = None
+    for job_id, inner in pattern.findall(body):
+        if job_id in seen:
+            continue
+        seen.append(job_id)
+        if sample is None:
+            text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", inner)).strip()
+            sample = (text or job_id)[:80]
+    if not seen:
+        return False, 0, None
+    return True, len(seen), sample
+
+
 def try_jobvite(token: str) -> tuple[bool, int, str | None]:
     # Unknown slugs return HTTP 200 and the Jobvite help page. A hit needs a job link.
     status, body = _retry_text(f"https://jobs.jobvite.com/{token}/jobs")
@@ -376,6 +403,7 @@ PROBES: tuple[tuple[str, Callable[[str], tuple[bool, int, str | None]]], ...] = 
     ("recruitee", try_recruitee),
     ("rippling", try_rippling),
     ("jazzhr", try_jazzhr),
+    ("applytojob", try_applytojob),
     ("jobvite", try_jobvite),
 )
 
@@ -390,6 +418,7 @@ _ATS_NOTE_NAMES = {
     "recruitee": "Recruitee",
     "rippling": "Rippling",
     "jazzhr": "JazzHR",
+    "applytojob": "applytojob.com",
     "jobvite": "Jobvite",
 }
 
