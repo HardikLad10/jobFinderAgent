@@ -783,6 +783,7 @@
     "https://job-boards.greenhouse.io/twilio/jobs/8405807",
     "https://job-boards.greenhouse.io/twilio/jobs/8419044",
     "https://job-boards.greenhouse.io/twilio/jobs/8470849",
+    "https://job-boards.greenhouse.io/twilio/jobs/8476924",
     "https://job-boards.greenhouse.io/twitch/jobs/8879673002",
     "https://job-boards.greenhouse.io/twitch/jobs/8879836002",
     "https://job-boards.greenhouse.io/twitch/jobs/8886605002",
@@ -842,6 +843,7 @@
     "https://jobs.ashbyhq.com/Clera/0a579194-d17b-468d-8500-b421f7cd8920",
     "https://jobs.ashbyhq.com/Clera/153c509a-3507-412f-bbe8-6c8649354905",
     "https://jobs.ashbyhq.com/Clera/17e6d532-8c3f-47b7-9504-67664a25efe0",
+    "https://jobs.ashbyhq.com/Clera/276e2cd0-c637-4cb4-b217-2cd6b50c80ec",
     "https://jobs.ashbyhq.com/Clera/28fb6c89-2b0a-480d-b0ef-f6e4f6724db0",
     "https://jobs.ashbyhq.com/Clera/2a284b73-08ae-4378-a717-646a74c6240f",
     "https://jobs.ashbyhq.com/Clera/2c6c8b86-2068-4ff1-95e0-3c0025cbb17b",
@@ -906,8 +908,10 @@
     "https://jobs.ashbyhq.com/Clera/caef0205-20bb-4c71-a802-be1bd70eb864",
     "https://jobs.ashbyhq.com/Clera/cd456e6a-41d9-48c6-bcf7-f4605937defa",
     "https://jobs.ashbyhq.com/Clera/d85752f4-94d1-43af-acfa-562bd201cd77",
+    "https://jobs.ashbyhq.com/Clera/e448ecc8-4d62-42f8-88fe-11f4a8702a1b",
     "https://jobs.ashbyhq.com/Clera/e6d1175f-f837-4492-a6c0-495d7298b680",
     "https://jobs.ashbyhq.com/Clera/e6e2e446-e064-48ac-b3f7-90c3fba75af4",
+    "https://jobs.ashbyhq.com/Clera/e7c4ab53-64b6-4908-b3b4-5e8b15451bf3",
     "https://jobs.ashbyhq.com/Clera/ea1cea08-7efc-41b8-9e96-b2c029c53617",
     "https://jobs.ashbyhq.com/Clera/ead70504-5034-4724-81e8-dd66f85ade4b",
     "https://jobs.ashbyhq.com/Clera/eb3c7369-7c47-4654-a151-8434430f0f38",
@@ -1639,6 +1643,7 @@
     "https://jobs.smartrecruiters.com/elitebrain/744000161153732",
     "https://jobs.smartrecruiters.com/elitebrain/744000161157409",
     "https://jobs.smartrecruiters.com/elitebrain/744000162965339",
+    "https://jobs.smartrecruiters.com/elitebrain/744000166789659",
     "https://jobs.smartrecruiters.com/ergomed/744000154087564",
     "https://jobs.smartrecruiters.com/ergomed/744000154088833",
     "https://jobs.smartrecruiters.com/ergomed/744000154090889",
@@ -2052,6 +2057,10 @@
       "seen_at": "2026-12-12"
     },
     {
+      "identity": "clera|ai engineer, core product|san francisco",
+      "seen_at": "2026-12-13"
+    },
+    {
       "identity": "clera|ai forward deployed strategist|new york",
       "seen_at": "2026-12-09"
     },
@@ -2080,12 +2089,20 @@
       "seen_at": "2026-12-07"
     },
     {
+      "identity": "clera|founding backend engineer|new york city",
+      "seen_at": "2026-12-13"
+    },
+    {
       "identity": "clera|founding forward deployed engineer|new york",
       "seen_at": "2026-12-06"
     },
     {
       "identity": "clera|founding software engineer|san francisco",
       "seen_at": "2026-12-06"
+    },
+    {
+      "identity": "clera|full-stack software engineer, design|san francisco",
+      "seen_at": "2026-12-13"
     },
     {
       "identity": "clera|mid-level ai engineer|san francisco",
@@ -2142,6 +2159,10 @@
     {
       "identity": "dyna robotics|robotics software engineer, robot api & sdk|redwood city, ca",
       "seen_at": "2026-12-08"
+    },
+    {
+      "identity": "elitebrain|software developer - remote|remote, pembroke pines, fl, united states",
+      "seen_at": "2026-12-13"
     },
     {
       "identity": "enova international|software engineer - product consumer (hybrid)|chicago, il",
@@ -2562,6 +2583,10 @@
     {
       "identity": "twilio|software development engineer 3|remote - us",
       "seen_at": "2026-12-10"
+    },
+    {
+      "identity": "twilio|software engineer (l2)|remote - us",
+      "seen_at": "2026-12-13"
     },
     {
       "identity": "twilio|software engineer (l3)|remote - us",
