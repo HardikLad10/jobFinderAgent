@@ -209,6 +209,7 @@
     "https://dtexsystems.applytojob.com/apply/N1jHANk48n/Software-Development-Engineer-In-Test",
     "https://fcpeuro.applytojob.com/apply/bshZXlKrND/Software-Engineer-Fulfillment-Ecosystem",
     "https://gripfusion.breezy.hr/p/81b7d07a64ab-forward-deployed-software-engineer",
+    "https://hyundaiautoeveramerica.applytojob.com/apply/3c3NWDjInZ/20018-Software-Engineer-CNET-SQL-MES",
     "https://hyundaiautoeveramerica.applytojob.com/apply/N6cqPpoMxH/20181-MES-Systems-Analyst-II-Software-Engineer-II",
     "https://hyundaiautoeveramerica.applytojob.com/apply/N6cqPpoMxH/20181-Software-Engineer-II-MES-CNET-SQL",
     "https://hyundaiautoeveramerica.applytojob.com/apply/Xne8g34nV2/FullStack-JavaScript-Engineer-II-NodeJS-VueJS-And-HTMLCSS",
@@ -1672,6 +1673,7 @@
     "https://jobs.ashbyhq.com/union-tech/f21b6d74-f678-415c-8184-1acd40e830f5",
     "https://jobs.ashbyhq.com/vanta/539cb2a8-b704-4f39-af0d-2bee5b529d1d",
     "https://jobs.ashbyhq.com/vanta/e76ea2d6-a514-458c-87fd-0792e50ae6bf",
+    "https://jobs.ashbyhq.com/vessl-ai/2af89c53-cff3-4608-91fd-ddb83555d08e",
     "https://jobs.ashbyhq.com/virtahealth/0cd02f05-28be-4d24-abb6-46fddc487971",
     "https://jobs.ashbyhq.com/vitvio/54e12f86-ce09-4b9b-9de2-37645c10c80b",
     "https://jobs.ashbyhq.com/vitvio/99db843a-9609-4bab-a788-faacf6d5643e",
@@ -2719,6 +2721,10 @@
       "seen_at": "2026-12-10"
     },
     {
+      "identity": "hyundai autoever america|20018 - software engineer (c#/.net, sql, mes)|west point, ga, united states",
+      "seen_at": "2026-12-25"
+    },
+    {
       "identity": "hyundai autoever america|software developer ii (c#/.net, sql, mes system)|savannah, ga, united states",
       "seen_at": "2026-12-14"
     },
@@ -3481,6 +3487,10 @@
     {
       "identity": "verkada|embedded software engineer - access control|san mateo, ca united states",
       "seen_at": "2026-12-08"
+    },
+    {
+      "identity": "vessl ai|backend software engineer|san francisco",
+      "seen_at": "2026-12-25"
     },
     {
       "identity": "wabtec corporation|embedded software engineer iii|buffalo grove, il, united states",
