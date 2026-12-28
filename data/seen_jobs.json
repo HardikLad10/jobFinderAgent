@@ -2108,6 +2108,7 @@
     "https://www.zoominfo.com/careers?gh_jid=8879304002",
     "https://wyetech.applytojob.com/apply/L06Fpitg1Y/SWE2SE2-Software-EngineerSystems-Engineer",
     "https://xenithsolutions.applytojob.com/apply/LKvmdtTGwA/Full-Stack-Developer",
+    "https://xenithsolutions.applytojob.com/apply/RhdDTfrKaH/Full-Stack-Developer",
     "https://zinier.breezy.hr/p/d47cf3b7dd32-software-development-engineer-customer-experience-l1",
     "https://zwift.com/careers?gh_jid=8929390002"
   ],
@@ -3531,6 +3532,10 @@
     {
       "identity": "woven by toyota|fullstack software engineer - data analytics|ann arbor, mi",
       "seen_at": "2026-12-05"
+    },
+    {
+      "identity": "xenith solutions|full stack developer|san diego, ca, united states",
+      "seen_at": "2026-12-28"
     }
   ]
 }
