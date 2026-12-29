@@ -30,6 +30,7 @@
     "https://ats.rippling.com/ai2io/jobs/9a771e15-53ae-4d2d-a7ff-242ad52dfa44",
     "https://ats.rippling.com/bowery-valuation/jobs/f869d8ca-903f-4c41-aaa1-82f304f60611",
     "https://ats.rippling.com/fusion-health/jobs/05569668-674d-4521-9d69-fca4691a821a",
+    "https://ats.rippling.com/ghost-robotics/jobs/73f8d881-455e-4dfa-a69d-7fab7d1478e2",
     "https://ats.rippling.com/intelliguard/jobs/0ab880d4-8285-4c96-aaaf-ac3190746c6c",
     "https://ats.rippling.com/intelliguard/jobs/b79c546a-bd49-4a90-b666-7ca4948272cb",
     "https://ats.rippling.com/lilac-solutions/jobs/818033be-b363-4a68-ba6a-701dba8b5c56",
@@ -83,6 +84,7 @@
     "https://boards.greenhouse.io/opensesame/jobs/8435728?gh_jid=8435728",
     "https://boards.greenhouse.io/parallel/jobs/5259777007?gh_jid=5259777007",
     "https://boards.greenhouse.io/parallel/jobs/5275690007?gh_jid=5275690007",
+    "https://boards.greenhouse.io/parallel/jobs/5338688007?gh_jid=5338688007",
     "https://boards.greenhouse.io/pathrobotics/jobs/8926017002?gh_jid=8926017002",
     "https://boards.greenhouse.io/pathrobotics/jobs/8944480002?gh_jid=8944480002",
     "https://boards.greenhouse.io/point72/jobs/8885733002?gh_jid=8885733002",
@@ -135,6 +137,7 @@
     "https://careers.hellofresh.com/global/en/job/8313385?gh_jid=8313385",
     "https://careers.hellofresh.com/global/en/job/8334705?gh_jid=8334705",
     "https://careers.hellofresh.com/global/en/job/8334962?gh_jid=8334962",
+    "https://careers.lansweeper.com/o/integrations-ai-engineer",
     "https://careers.onepeloton.com/en/all-jobs/?gh_jid=8399979",
     "https://careers.roblox.com/jobs/8159854?gh_jid=8159854",
     "https://careers.roblox.com/jobs/8159857?gh_jid=8159857",
@@ -381,6 +384,7 @@
     "https://job-boards.greenhouse.io/fairlife/jobs/5326355007",
     "https://job-boards.greenhouse.io/fashionnova/jobs/8401095",
     "https://job-boards.greenhouse.io/fervoenergy/jobs/4528771009",
+    "https://job-boards.greenhouse.io/fervoenergy/jobs/4570121009",
     "https://job-boards.greenhouse.io/figureai/jobs/4722086006",
     "https://job-boards.greenhouse.io/figureai/jobs/4736969006",
     "https://job-boards.greenhouse.io/flexe/jobs/4729304006",
@@ -886,6 +890,7 @@
     "https://job-boards.greenhouse.io/verkada/jobs/5296748007",
     "https://job-boards.greenhouse.io/verkada/jobs/5298961007",
     "https://job-boards.greenhouse.io/verkada/jobs/5319199007",
+    "https://job-boards.greenhouse.io/verkada/jobs/5328023007",
     "https://job-boards.greenhouse.io/vertexservicepartners/jobs/4517555009",
     "https://job-boards.greenhouse.io/vestmark/jobs/8204509",
     "https://job-boards.greenhouse.io/vianttechnology/jobs/4522494009",
@@ -1368,6 +1373,7 @@
     "https://jobs.ashbyhq.com/meridianlink/e6f8bdc7-0859-45b9-bbc6-fdacfe402319",
     "https://jobs.ashbyhq.com/meridianlink/e821bbf3-859a-4c33-bd2f-0a747025a5db",
     "https://jobs.ashbyhq.com/mindly/ffbb73f1-634c-4a44-a045-7b046b776092",
+    "https://jobs.ashbyhq.com/mindpeak/1ee05588-ea39-4deb-bd2b-d523e3431e4b",
     "https://jobs.ashbyhq.com/minerva/5c0c0f22-6908-4780-9c04-3d135b8aedb9",
     "https://jobs.ashbyhq.com/minerva/5edf818e-6dac-4ec4-8cd2-0659259249eb",
     "https://jobs.ashbyhq.com/minerva/d6927c86-f616-427d-9d42-d1fd6c83c223",
@@ -1508,6 +1514,7 @@
     "https://jobs.ashbyhq.com/openrouter/cd315f34-75a7-4717-8aa9-9dd4e0d6f7ae",
     "https://jobs.ashbyhq.com/openrouter/dcc05e06-39fa-4860-a50c-5e2f8d57263a",
     "https://jobs.ashbyhq.com/optimum/f81c0d67-aa57-4755-925a-058b22c6619f",
+    "https://jobs.ashbyhq.com/oscilar/cd2e794c-d18d-4a5a-b30b-3781677e6161",
     "https://jobs.ashbyhq.com/oscilar/fe6c4251-cba0-4185-a0e1-66cea6e38b61",
     "https://jobs.ashbyhq.com/outtake/67a35d51-9e10-4803-a7a1-45f581b7f1a8",
     "https://jobs.ashbyhq.com/parambil/24abfa21-0acf-42c6-8e4d-644a70eba9cd",
@@ -2626,6 +2633,10 @@
       "seen_at": "2026-12-22"
     },
     {
+      "identity": "fervo energy|software engineer, enterprise applications|oakland, ca",
+      "seen_at": "2026-12-29"
+    },
+    {
       "identity": "fieldguide|software engineer, quality & automation|san francisco, ca or remote (usa)",
       "seen_at": "2026-12-04"
     },
@@ -2688,6 +2699,10 @@
     {
       "identity": "gcore|software engineer (networking and ddos protection)|remote, cyprus, , georgia",
       "seen_at": "2026-12-07"
+    },
+    {
+      "identity": "ghost robotics|robotic software engineer (perception)|philadelphia, pa",
+      "seen_at": "2026-12-29"
     },
     {
       "identity": "goaly|applied ai engineer intern \u2014 summer 2027|palo alto, ca, usa",
@@ -2814,6 +2829,10 @@
       "seen_at": "2026-12-10"
     },
     {
+      "identity": "lansweeper|integrations & ai engineer|austin, texas, united states",
+      "seen_at": "2026-12-29"
+    },
+    {
       "identity": "lean techniques|front end engineer - react|remote",
       "seen_at": "2026-12-16"
     },
@@ -2868,6 +2887,10 @@
     {
       "identity": "metecs|software engineer - network systems|houston, tx, united states",
       "seen_at": "2026-12-16"
+    },
+    {
+      "identity": "mindpeak|software engineer with customer support (phoenix, az)|phoenix, az",
+      "seen_at": "2026-12-29"
     },
     {
       "identity": "modern treasury|software engineer - infrastructure|san francisco",
@@ -3032,6 +3055,14 @@
     {
       "identity": "oscilar|forward deployed engineer/sa|remote - uk",
       "seen_at": "2026-12-05"
+    },
+    {
+      "identity": "oscilar|software engineer, gtm systems|remote",
+      "seen_at": "2026-12-29"
+    },
+    {
+      "identity": "parallel systems|software engineer ii, real-time systems (rust/c++)|los angeles, ca",
+      "seen_at": "2026-12-29"
     },
     {
       "identity": "parambil|forward deployed engineer|new york city",
@@ -3484,6 +3515,10 @@
     {
       "identity": "verisign|software engineer - c/c++/rust|reston,virginia,united states",
       "seen_at": "2026-12-04"
+    },
+    {
+      "identity": "verkada|backend engineer - intercom|san mateo, ca united states",
+      "seen_at": "2026-12-29"
     },
     {
       "identity": "verkada|embedded software engineer - access control|san mateo, ca united states",
