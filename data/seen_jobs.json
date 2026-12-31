@@ -30,6 +30,7 @@
     "https://ats.rippling.com/ai2io/jobs/9a771e15-53ae-4d2d-a7ff-242ad52dfa44",
     "https://ats.rippling.com/bowery-valuation/jobs/f869d8ca-903f-4c41-aaa1-82f304f60611",
     "https://ats.rippling.com/fusion-health/jobs/05569668-674d-4521-9d69-fca4691a821a",
+    "https://ats.rippling.com/ghost-robotics/jobs/70676e12-feb8-437f-b6c5-1a6e7c1def60",
     "https://ats.rippling.com/ghost-robotics/jobs/73f8d881-455e-4dfa-a69d-7fab7d1478e2",
     "https://ats.rippling.com/intelliguard/jobs/0ab880d4-8285-4c96-aaaf-ac3190746c6c",
     "https://ats.rippling.com/intelliguard/jobs/b79c546a-bd49-4a90-b666-7ca4948272cb",
@@ -1352,6 +1353,7 @@
     "https://jobs.ashbyhq.com/joyfulhealth/84051637-e99c-4a62-a21b-3065f590bed1",
     "https://jobs.ashbyhq.com/joyfulhealth/ba51a0a3-0dc2-4bdb-9344-d646b182ddaa",
     "https://jobs.ashbyhq.com/kaizenlabs/9d7babf0-5bf7-4629-9d0c-f2095d4bf749",
+    "https://jobs.ashbyhq.com/kaizenlabs/fea8a38f-0f22-47d6-bbf9-a72ef6bb215c",
     "https://jobs.ashbyhq.com/langchain/ddf92275-1cc3-49c0-9f25-e8ded43b07f6",
     "https://jobs.ashbyhq.com/leantechniques/0cd3a861-10d8-47cf-895c-201d42c9cc95",
     "https://jobs.ashbyhq.com/leantechniques/86ac3fb9-f70f-4c80-98a7-32100f89a54e",
@@ -1792,6 +1794,7 @@
     "https://jobs.lever.co/woven-by-toyota/57330e8d-5053-4901-95a2-432f68f9bb56",
     "https://jobs.lever.co/woven-by-toyota/5c46ddc8-a963-47f9-9138-c74c54d2414a",
     "https://jobs.lever.co/woven-by-toyota/67fbf85b-6c59-4a29-ad1d-335658aaa5ae",
+    "https://jobs.lever.co/woven-by-toyota/8a2a89e6-21ea-48ae-b62e-fec680b8aedd",
     "https://jobs.lever.co/woven-by-toyota/a732926c-44b0-460a-81da-e68eb4e73f02",
     "https://jobs.lever.co/woven-by-toyota/beb88d3e-3f05-4e2d-9718-2a7520cce9a0",
     "https://jobs.lever.co/woven-by-toyota/f987c66a-b9bd-4dc4-88d6-f8c8d4192b9f",
@@ -2733,6 +2736,10 @@
       "seen_at": "2026-12-07"
     },
     {
+      "identity": "ghost robotics|robotic software engineer (manipulation)|philadelphia, pa",
+      "seen_at": "2026-12-31"
+    },
+    {
       "identity": "ghost robotics|robotic software engineer (perception)|philadelphia, pa",
       "seen_at": "2026-12-29"
     },
@@ -2847,6 +2854,10 @@
     {
       "identity": "jump trading|software engineer | ui platform|chicago",
       "seen_at": "2026-12-18"
+    },
+    {
+      "identity": "kaizen labs|software engineer, applied ai|new york, ny",
+      "seen_at": "2026-12-31"
     },
     {
       "identity": "kapitus|software engineer ii - engineering|virginia - remote, arlington, va, maryland - hybrid, washington dc - hybrid",
@@ -3623,6 +3634,10 @@
     {
       "identity": "woven by toyota|software engineer, embedded (internship)|ann arbor, mi",
       "seen_at": "2026-12-30"
+    },
+    {
+      "identity": "woven by toyota|software engineer, full stack (internship)|ann arbor, mi",
+      "seen_at": "2026-12-31"
     },
     {
       "identity": "woven by toyota|software engineer, tooling (internship)|ann arbor, mi",
