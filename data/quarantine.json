@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "url": "https://bizflow.applytojob.com/apply/PpaZYmeMJR/MidLevel-Software-Engineer-FullStack-Client-Enablement",
+      "attempts": 1,
+      "last_error": "error: match call failed: Anthropic HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CibhrkZoppnLzFzB7okgi\"}",
+      "quarantined": false,
+      "updated_at": "2027-01-01T12:34:48.210264+00:00",
+      "note": ""
+    },
+    {
       "url": "https://dewpoint.breezy.hr/p/bc7ead2591c9-sr-full-stack-java-developer-ai-assisted-development",
       "attempts": 0,
       "last_error": "",
@@ -25,11 +33,83 @@
       "note": ""
     },
     {
+      "url": "https://job-boards.greenhouse.io/caseguard/jobs/5522407008",
+      "attempts": 1,
+      "last_error": "error: match call failed: Anthropic HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CibhrRvsgNge3iLp2sDnY\"}",
+      "quarantined": false,
+      "updated_at": "2027-01-01T12:34:43.837030+00:00",
+      "note": ""
+    },
+    {
+      "url": "https://job-boards.greenhouse.io/caseguard/jobs/5522408008",
+      "attempts": 1,
+      "last_error": "error: match call failed: Anthropic HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CibhrbCVDvjnFGfWr3M9m\"}",
+      "quarantined": false,
+      "updated_at": "2027-01-01T12:34:46.006293+00:00",
+      "note": ""
+    },
+    {
+      "url": "https://job-boards.greenhouse.io/westernunion/jobs/4570433009",
+      "attempts": 1,
+      "last_error": "error: match call failed: Anthropic HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011Cibhr773aBJLie4oNUZH6\"}",
+      "quarantined": false,
+      "updated_at": "2027-01-01T12:34:39.435375+00:00",
+      "note": ""
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/meridianlink/45fc3e3a-475c-49d9-ab81-6468b8231eff",
+      "attempts": 1,
+      "last_error": "error: match call failed: Anthropic HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CibhqwphRGEboCysNcc8z\"}",
+      "quarantined": false,
+      "updated_at": "2027-01-01T12:34:37.263384+00:00",
+      "note": ""
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/rhoda-ai/461bf234-41d3-4d0c-b264-3651a1081fac",
+      "attempts": 1,
+      "last_error": "error: match call failed: Anthropic HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CibhrGdYFxXDYvyeq8AUE\"}",
+      "quarantined": false,
+      "updated_at": "2027-01-01T12:34:41.662091+00:00",
+      "note": ""
+    },
+    {
+      "url": "https://jobs.dropbox.com/listing/8522670?gh_jid=8522670",
+      "attempts": 1,
+      "last_error": "error: match call failed: Anthropic HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CibhqnYLcxvbfG2pi4mmN\"}",
+      "quarantined": false,
+      "updated_at": "2027-01-01T12:34:35.094219+00:00",
+      "note": ""
+    },
+    {
       "url": "https://ninjaholdings.breezy.hr/p/23a015fea536-software-engineer-intern",
       "attempts": 0,
       "last_error": "",
       "quarantined": false,
       "updated_at": "2026-09-12T13:54:54.897486+00:00",
+      "note": ""
+    },
+    {
+      "url": "https://www.akunacapital.com/careers/job/8521561/?gh_jid=8521561",
+      "attempts": 1,
+      "last_error": "error: match call failed: Anthropic HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CibhqJkWENruAurZQNUzK\"}",
+      "quarantined": false,
+      "updated_at": "2027-01-01T12:34:28.592477+00:00",
+      "note": ""
+    },
+    {
+      "url": "https://www.akunacapital.com/careers/job/8521669/?gh_jid=8521669",
+      "attempts": 1,
+      "last_error": "error: match call failed: Anthropic HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CibhqU27m4c8GX4rtCKw7\"}",
+      "quarantined": false,
+      "updated_at": "2027-01-01T12:34:30.762027+00:00",
+      "note": ""
+    },
+    {
+      "url": "https://www.akunacapital.com/careers/job/8521673/?gh_jid=8521673",
+      "attempts": 1,
+      "last_error": "error: match call failed: Anthropic HTTP 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CibhqdGjHeQhc838Dwdte\"}",
+      "quarantined": false,
+      "updated_at": "2027-01-01T12:34:32.925789+00:00",
       "note": ""
     }
   ]
